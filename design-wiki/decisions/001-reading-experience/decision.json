@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "001-reading-experience",
+  "seq": 1,
+  "topic": "reading-experience",
+  "scope": ["blog.excluding-cv"],
+  "question": "기존 디자인을 유지하며 설명 그림을 배치할 기본 읽기 구조는 무엇인가?",
+  "status": "decided",
+  "options": [
+    {
+      "id": "a",
+      "title": "A · 본문을 따라가는 설명 그림",
+      "wireframe": "options/a.html",
+      "wireframeSha256": "bd91d30063384cceb11c36b84196e7fc301047af398e47007d8fedbe7e5b700a",
+      "summary": "기존 본문 순서에 필요한 설명 그림과 캡션을 붙인다.",
+      "agentAssessment": "기존 글의 논증을 유지하고 중복을 줄이기 쉽다. 장면만 빠르게 훑으려면 B보다 느릴 수 있다.",
+      "references": ["ref-001", "ref-002", "ref-004"]
+    },
+    {
+      "id": "b",
+      "title": "B · 주요 장면으로 먼저 훑기",
+      "wireframe": "options/b.html",
+      "wireframeSha256": "4d68706da306554541b67a1e6fe865628f223757fad43d1d531972618aa334e4",
+      "summary": "세 장면으로 핵심 변화를 먼저 훑고 자세한 설명을 이어 읽는다.",
+      "agentAssessment": "다시 찾을 때 주요 장면을 빠르게 인식한다. 원문과 장면의 중복을 편집해야 하며 모든 글에 강제하면 부적합하다.",
+      "references": ["ref-001", "ref-003"]
+    }
+  ],
+  "recommendation": {
+    "option": "a",
+    "reasons": [
+      "단일 컬럼과 무채색·무모션의 현재 디자인 원칙에 맞는다.",
+      "원문의 근거와 논증 순서를 보존하며 설명 그림을 추가하기 쉽다.",
+      "요약 장면과 본문 사이의 반복을 줄일 수 있다."
+    ]
+  },
+  "chosen": "a",
+  "reason": "사용자의 명시적 진행 지시: “A로 일단 가자”. 별도의 선택 이유는 진술되지 않았으며 에이전트 추천 이유와 구분한다.",
+  "reasonStatus": "human-stated",
+  "actor": "human:user",
+  "proposedAt": "2026-10-26T13:48:37.747Z",
+  "decidedAt": "2026-10-26T13:58:57.464Z",
+  "supersedes": null,
+  "supersededBy": null,
+  "provenance": {
+    "designInputs": ["DESIGN.md", "AGENTS.md", "docs/inbox-writing.md"],
+    "references": ["ref-001", "ref-002", "ref-003", "ref-004"]
+  },
+  "recordSha256": "69689fe9e39f77ffb136b20e92ef667bfb91c5d606d015f50ebe7b0020ac1fe3"
+}

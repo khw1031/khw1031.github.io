@@ -1,0 +1,58 @@
+---
+import { COLLECTION_LABELS, COLLECTION_ORDER, type ListableCollection } from '../lib/collections';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCollectionActive = (collection: ListableCollection): boolean =>
+  pathname === `/${collection}` || pathname.startsWith(`/${collection}/`);
+const isCvActive = pathname === '/cv' || pathname.startsWith('/cv/');
+const isLabsActive = pathname === '/labs' || pathname.startsWith('/labs/');
+
+const collectionHref = (collection: ListableCollection): string => `/${collection}/`;
+---
+
+<header class="border-b border-border">
+  <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 pl-[calc(1rem+env(safe-area-inset-left))] pr-[calc(1rem+env(safe-area-inset-right))] py-2 text-sm">
+    <div class="flex items-center gap-5">
+      <a href="/" class="font-medium">thnkr</a>
+      <nav class="flex items-center gap-2 text-muted">
+        {
+          COLLECTION_ORDER.map((c, idx) => (
+            <>
+              {idx > 0 && <span aria-hidden="true">|</span>}
+              <a
+                href={collectionHref(c)}
+                class:list={[
+                  'hover:text-foreground transition-colors',
+                  isCollectionActive(c) && 'text-foreground',
+                ]}
+              >
+                {COLLECTION_LABELS[c].toLowerCase()}
+              </a>
+            </>
+          ))
+        }
+      </nav>
+    </div>
+    <nav class="flex items-center gap-2 text-muted">
+      <a
+        href="/labs/"
+        class:list={[
+          'hover:text-foreground transition-colors',
+          isLabsActive && 'text-foreground',
+        ]}
+      >
+        labs
+      </a>
+      <span aria-hidden="true">|</span>
+      <a
+        href="/cv/"
+        class:list={[
+          'hover:text-foreground transition-colors',
+          isCvActive && 'text-foreground',
+        ]}
+      >
+        cv
+      </a>
+    </nav>
+  </div>
+</header>

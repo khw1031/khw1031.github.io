@@ -1,0 +1,39 @@
+---
+import type { Section } from '../../data/types';
+import Detail from './Detail.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const showCareerDuration = section.title === '경력';
+const careerPeriods = section.details.map((detail) => detail.period).filter((period) => period);
+---
+
+<section class="mt-[4.45rem]">
+  <h2 class="flex items-baseline justify-between gap-3 text-base font-semibold text-foreground/80">
+    <span>{section.title}</span>
+    {
+      showCareerDuration && (
+        <span
+          class="shrink-0 text-right text-xs font-medium text-muted tabular-nums"
+          data-career-total-duration
+          data-career-periods={JSON.stringify(careerPeriods)}
+        />
+      )
+    }
+  </h2>
+  <div class="mt-3">
+    {section.details.map((d) => <Detail detail={d} />)}
+  </div>
+  {
+    showCareerDuration && (
+      <script>
+        import { updateCareerDurationElements } from '../../lib/career-duration';
+
+        updateCareerDurationElements();
+      </script>
+    )
+  }
+</section>

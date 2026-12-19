@@ -1,0 +1,135 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CopyMarkdown from '../components/CopyMarkdown.astro';
+import CopyPath from '../components/CopyPath.astro';
+import NoteAnnotator from '../components/NoteAnnotator.astro';
+import {
+  COLLECTION_ORDER,
+  type ListableCollection,
+  SEARCHABLE_COLLECTIONS,
+  formatDate,
+} from '../lib/collections';
+import { blogPostingJsonLd } from '../lib/jsonld';
+import '../styles/reading.css';
+import Base from './Base.astro';
+
+interface Props {
+  entry: CollectionEntry<ListableCollection>;
+  readingMinutes: number;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { entry, readingMinutes, headings } = Astro.props;
+const { data } = entry;
+const description = data.description ?? data.summary ?? '';
+const siteUrl = Astro.site?.toString() ?? 'https://khw1031.github.io/';
+const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const jsonLd = blogPostingJsonLd({
+  title: data.title,
+  description: description || undefined,
+  pubDate: data.pubDate,
+  updatedDate: data.updatedDate,
+  url: pageUrl,
+  siteUrl,
+});
+const mdHref = `${Astro.url.pathname.replace(/\/$/, '')}/raw.md`;
+// entry.id is not always the file path (hubs live at <id>/index.md), so
+// prefer the loader-provided filePath and keep the id-based form as fallback.
+const sourcePath = entry.filePath ?? `src/content/${entry.collection}/${entry.id}.md`;
+// Search scope (single source of truth: SEARCHABLE_COLLECTIONS): posts and inbox.
+// Drafts are hidden from listings, so they must stay out of the index as well.
+const searchable = SEARCHABLE_COLLECTIONS.includes(entry.collection) && !data.draft;
+// Tag chips link to /tags/[tag], which only exists for the public scope. Only
+// public collections show them so a chip never points at a missing tag page.
+const showTags =
+  (COLLECTION_ORDER as ListableCollection[]).includes(entry.collection) && data.tags.length > 0;
+// The opening paragraph owns the core answer. Keep the metadata abstract out
+// of the reading flow, and offer section links for longer documents instead.
+const sectionDepth = Math.min(...headings.map((heading) => heading.depth));
+const sections = headings.filter((heading) => heading.depth === sectionDepth);
+const body = await Astro.slots.render('default');
+// Split a leading paragraph only; never cut inside an authored HTML wrapper.
+const introductionEnd = /^\s*<p(?:\s|>)/.test(body) ? body.indexOf('</p>') : -1;
+const introduction = introductionEnd < 0 ? '' : body.slice(0, introductionEnd + 4);
+const remainder = introductionEnd < 0 ? body : body.slice(introductionEnd + 4);
+---
+
+<Base title={`${data.title} — thnkr`} description={description} jsonLd={jsonLd}>
+  <div class="flex justify-end gap-4">
+    <CopyMarkdown href={mdHref} />
+    <CopyPath value={sourcePath} />
+  </div>
+  <!-- data-source-path / data-raw-md let the dev annotator map a clicked block
+       back to its markdown source; both values are already public (CopyPath,
+       CopyMarkdown), so they ship in production too and dev/prod HTML matches. -->
+  <article
+    class="prose reading-article max-w-none mt-2"
+    data-pagefind-body={searchable ? true : undefined}
+    data-collection={entry.collection}
+    data-source-path={sourcePath}
+    data-raw-md={mdHref}
+  >
+    <h1>{data.title}</h1>
+    <div class="not-prose text-sm text-muted mb-6">
+      {
+        data.noteId && (
+          <>
+            <span class="note-id">{data.noteId}</span>
+            <span> · </span>
+          </>
+        )
+      }
+      <time datetime={data.pubDate.toISOString()} data-pagefind-meta="date">
+        {formatDate(data.pubDate)}
+      </time>
+      <span> · </span>
+      <span>{readingMinutes} min</span>
+    </div>
+    <Fragment set:html={introduction} />
+    {
+      sections.length >= 3 && (
+        <nav class="not-prose reading-toc" aria-label="이 글의 순서" data-pagefind-ignore>
+          <span>이 글의 순서</span>
+          <ol>
+            {sections.map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <Fragment set:html={remainder} />
+    {
+      showTags && (
+        <div class="not-prose mt-10 flex flex-wrap gap-x-3 gap-y-2 text-sm">
+          {data.tags.map((tag) => (
+            <a
+              href={`/tags/${tag}/`}
+              class="text-muted transition-colors hover:text-foreground"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </article>
+  {import.meta.env.DEV && <NoteAnnotator />}
+</Base>
+
+<style>
+  /* The handwriting-transcribable id, leading the meta line above the date.
+     It sat beside the h1 first, where the only size that did not compete with
+     the title was too small to read back onto paper — the meta line gives it
+     full size at no cost to the heading. Mono so O/0 and I/1 stay apart when
+     transcribed, foreground-colored to lead the muted row, nowrap so an id
+     never breaks mid-token, and select-all so one click grabs the whole id. */
+  .note-id {
+    font-family: var(--font-mono);
+    color: var(--color-foreground);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    user-select: all;
+  }
+
+</style>

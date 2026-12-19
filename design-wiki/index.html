@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  wiki-index.template.html — browsable index of the design-wiki.
+  Rendered by `design-manager wiki-view`. Substitution slots (each a double-brace
+  token in the markup below): title, body. The body slot receives the decision
+  list HTML (relative links to decisions/*/ and options/*.html) built by view.mjs,
+  which must HTML-escape all user-supplied text.
+  Rules: inline CSS only, no external URLs, relative links only.
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>design-wiki — blog-reading-audit-20261026</title>
+  <style>
+    :root {
+      --fg: #18181b; --muted: #71717a; --line: #e4e4e7; --bg: #ffffff;
+      --decided: #15803d; --proposed: #b45309; --superseded: #9ca3af;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--fg); background: var(--bg); line-height: 1.5; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .decision { border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 14px 0; }
+    .decision h2 { font-size: 16px; margin: 0 0 6px; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .status { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .05em; border-radius: 999px; padding: 2px 10px; }
+    .status.decided { color: var(--decided); border: 1px solid var(--decided); }
+    .status.proposed { color: var(--proposed); border: 1px solid var(--proposed); }
+    .status.superseded { color: var(--superseded); border: 1px solid var(--superseded); }
+    .options { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .options a { font-size: 13px; text-decoration: none; color: var(--fg); border: 1px solid var(--line);
+      border-radius: 6px; padding: 4px 10px; }
+    .options a.chosen { border-color: var(--decided); font-weight: 600; }
+    .reason { margin-top: 10px; font-size: 14px; }
+    .empty { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>design-wiki — blog-reading-audit-20261026</h1>
+    <p class="sub">design-wiki — 기록된 방향 결정과 근거. 다음 제안은 이 결정을 게이트로 삼는다.</p>
+        <section class="decision">
+      <h2>001-reading-experience</h2>
+      <p class="meta"><span class="status decided">decided</span> &middot; topic: reading-experience &middot; chosen: a</p>
+      <p class="question">기존 디자인을 유지하며 설명 그림을 배치할 기본 읽기 구조는 무엇인가?</p>
+      <ul class="options">
+        <li><a href="decisions/001-reading-experience/options/a.html" class="chosen">A · 본문을 따라가는 설명 그림 &check;</a></li>
+        <li><a href="decisions/001-reading-experience/options/b.html">B · 주요 장면으로 먼저 훑기</a></li>
+      </ul>
+      <p class="reason">사용자의 명시적 진행 지시: “A로 일단 가자”. 별도의 선택 이유는 진술되지 않았으며 에이전트 추천 이유와 구분한다.</p>
+    </section>
+    <section class="decision">
+      <h2>002-collect-inbox</h2>
+      <p class="meta"><span class="status decided">decided</span> &middot; topic: collect-inbox &middot; chosen: a</p>
+      <p class="question">수집함 목록을 썸네일·한 줄 요약·원문 링크·삭제만 담은 한 줄 목록으로 바꿀 때 행과 페이지 구조는 무엇인가?</p>
+      <ul class="options">
+        <li><a href="decisions/002-collect-inbox/options/a.html" class="chosen">A · 한 줄 고밀도 목록 &check;</a></li>
+        <li><a href="decisions/002-collect-inbox/options/b.html">B · 썸네일 강조 목록</a></li>
+        <li><a href="decisions/002-collect-inbox/options/c.html">C · 날짜별로 묶은 한 줄 목록</a></li>
+      </ul>
+      <p class="reason">사용자가 “추천대로”라고 답해 에이전트 추천(A)을 수용했다. 별도의 선택 이유는 진술되지 않았으며, 근거는 추천 이유(요청 구성만 남긴 단순한 행, 화면당 최다 항목, 기존 토큰 재사용)와 구분한다.</p>
+    </section>
+  </div>
+</body>
+</html>

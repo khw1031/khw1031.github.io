@@ -1,0 +1,57 @@
+/* Posts and Inbox only. CV and independent HTML pages keep their own styles. */
+.reading-article .reading-toc {
+  margin-block: 1.5rem;
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--color-border);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.reading-toc > span {
+  color: var(--color-muted);
+}
+.reading-toc ol {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+}
+.reading-article .reading-toc li::before {
+  content: none;
+}
+.reading-article :is(h2, h3, h4) {
+  scroll-margin-top: 1.5rem;
+}
+.reading-article figure {
+  margin-block: 1.5em;
+}
+.reading-article figure :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.reading-article figure figcaption,
+.reading-article .diagram-caption {
+  margin-top: 0.65em;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+.reading-article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.reading-article :is(a, summary):focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .reading-article figure img {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+}

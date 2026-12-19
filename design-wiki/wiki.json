@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "project": "blog-reading-audit-20261026",
+  "createdAt": "2026-10-26T13:42:46.353Z",
+  "decisions": [
+    {
+      "id": "001-reading-experience",
+      "topic": "reading-experience",
+      "status": "decided",
+      "chosen": "a",
+      "decidedAt": "2026-10-26T13:58:57.464Z"
+    },
+    {
+      "id": "002-collect-inbox",
+      "topic": "collect-inbox",
+      "status": "decided",
+      "chosen": "a",
+      "decidedAt": "2026-11-09T05:29:32.157Z"
+    }
+  ]
+}

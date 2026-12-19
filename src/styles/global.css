@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts.
+   - Kiwi Maru: Latin glyphs for site text
+   - Pretendard Variable: Hangul; picked up automatically via fallback.
+     The dynamic-subset CSS uses unicode-range so only the needed
+     Hangul shards download on first paint.
+   - Geist Mono: code blocks and inline code. */
+@import "@fontsource/kiwi-maru/latin-400.css";
+@import "@fontsource/kiwi-maru/latin-500.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/600.css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* KaTeX math rendering (rehype-katex output). */
+@import "katex/dist/katex.min.css";
+
+/* Theme colors sourced from src/styles/themes/<name>.itermcolors,
+   compiled by `pnpm theme:gen` (also runs as prebuild). To switch
+   themes: replace the .itermcolors file under src/styles/themes/
+   and edit scripts/iterm-to-css.ts to point at it, then regenerate. */
+@import "./theme.generated.css";
+
+@plugin "@tailwindcss/typography";
+
+/* Exclude documentation and content markdown from utility scanning so
+   class names mentioned in anti-pattern lists (DESIGN.md) do not get
+   generated as actual utilities. */
+@source not "../../*.md";
+@source not "../../docs/**/*.md";
+@source not "../content/**/*.md";
+
+@theme {
+  /* Color tokens are sourced from theme.generated.css imported above.
+     Values here are defensive fallbacks; the imported :root block
+     overrides them with the exact values parsed from the
+     .itermcolors file. Tailwind needs the names declared here to
+     generate utilities like bg-background. */
+  --color-background: #feffff;
+  --color-foreground: #000000;
+  --color-muted: #464646;
+  --color-border: #98989d;
+  --color-surface: #b4d7ff;
+
+  --font-display: "Kiwi Maru", "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono", "Pretendard Variable", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
+    Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    /* Korean syllables stay together; long Latin identifiers wrap as a
+       last resort instead of leaving a hole at the end of a line. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    line-height: 1.6;
+  }
+}
+
+/* Unlayered overrides — must come AFTER @layer utilities so they win
+   over the Tailwind typography plugin's defaults. Codifies DESIGN.md
+   sections "Components > prose" and "Links". */
+.prose,
+.prose-invert {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 42em;
+  --tw-prose-body: var(--color-foreground);
+  --tw-prose-headings: var(--color-foreground);
+  --tw-prose-links: var(--color-foreground);
+  --tw-prose-bold: var(--color-foreground);
+  --tw-prose-code: var(--color-foreground);
+  --tw-prose-pre-bg: var(--color-surface);
+  --tw-prose-pre-code: var(--color-foreground);
+  --tw-prose-quotes: var(--color-muted);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-borders: var(--color-border);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-invert-body: var(--color-foreground);
+  --tw-prose-invert-headings: var(--color-foreground);
+  --tw-prose-invert-links: var(--color-foreground);
+  --tw-prose-invert-bold: var(--color-foreground);
+  --tw-prose-invert-code: var(--color-foreground);
+  --tw-prose-invert-pre-bg: var(--color-surface);
+  --tw-prose-invert-pre-code: var(--color-foreground);
+  --tw-prose-invert-quotes: var(--color-muted);
+  --tw-prose-invert-quote-borders: var(--color-border);
+  --tw-prose-invert-hr: var(--color-border);
+  --tw-prose-invert-bullets: var(--color-muted);
+  --tw-prose-invert-counters: var(--color-muted);
+  --tw-prose-invert-captions: var(--color-muted);
+}
+
+/* Heading hierarchy via SIZE (since we dropped the background tint
+   and prefix). Bare h1s (page titles) stay the largest at the top.
+   Tailwind typography plugin uses `.prose :where(...):not(...)` so
+   we match its selector pattern exactly to win specificity. */
+.prose :is(h1, h2, h3, h4, h5) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.prose :where(h1):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1.625em;
+  margin-top: 0;
+  margin-bottom: 0.65em;
+}
+.prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1.375em;
+  margin-top: 2.25em;
+  margin-bottom: 0.6em;
+}
+.prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1.125em;
+  margin-top: 1.75em;
+  margin-bottom: 0.55em;
+}
+.prose :where(h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1em;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose :where(h5):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1em;
+  margin-top: 1.25em;
+  margin-bottom: 0.15em;
+}
+.prose :where(p):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 0.8em;
+  margin-bottom: 0.8em;
+}
+/* Keep compact list indentation while separating distinct items. */
+.prose :where(ol, ul):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  padding-inline-start: 1.25em;
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+.prose :where(li):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  padding-inline-start: 0.25em;
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+/* Trailing reference block (`<div class="refs">` after the final divider). It is
+   apparatus, not body text — one step down in size, heading normalized to match. */
+.prose .refs {
+  font-size: 0.9em;
+}
+.prose .refs :is(h2) {
+  font-size: 1em;
+  margin-top: 1.5em;
+}
+
+/* Bullet glyph: the default disc reads heavy next to Korean body text.
+   ::marker takes font-size, so the dot shrinks without shifting text indent. */
+.prose :where(ul) > li::marker {
+  font-size: 0.7em;
+}
+/* Outline numbering for ordered lists. An <ol> counter restarts at 1 on every
+   nesting level; CSS counters compose the ancestor stack instead, so labels read
+   1. / 1.1. / 1.1.1. The native marker is dropped since ::before carries it. */
+.prose :where(ol) {
+  list-style: none;
+  counter-reset: outline;
+}
+.prose :where(ol) > li {
+  counter-increment: outline;
+}
+.prose :where(ol) > li::before {
+  content: counters(outline, ".") ". ";
+  color: var(--color-muted);
+}
+/* Tailwind's list padding exists to hold the native marker. The counter above
+   lives inside the content flow instead, so the outermost ordered list needs no
+   left inset — nested levels keep theirs to show depth. */
+.prose > ol {
+  padding-inline-start: 0;
+}
+.prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) + p {
+  margin-top: 0.85em;
+}
+
+/* Content links: foreground (black) text with a faded underline so
+   the link is clearly clickable without shouting. Hover keeps the
+   same color/weight but fades the whole link a touch. Navigation in
+   header/footer overrides color via Tailwind utilities.
+   Declared before the heading-anchor rule below so source order runs
+   ascending in specificity; that rule is more specific and still wins. */
+main a,
+.prose :is(a) {
+  color: var(--color-foreground);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+main a:hover,
+.prose :is(a):hover {
+  opacity: 0.6;
+}
+
+/* rehype-autolink-headings wraps each markdown heading in
+   <a href="#slug">. Strip the underline; keep the click target. */
+.prose :is(h1, h2, h3, h4) > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* CV / document links: one unified colored style (blue text + blue underline),
+   visited turns purple. Class-scoped so it overrides the unlayered `main a`
+   rule above (higher specificity). Note: browsers restrict :visited to color
+   changes, so the visited underline stays blue while the text goes purple. */
+.cv-links a:not([data-copy-md]) {
+  color: #5a9af8;
+  text-decoration-color: currentColor;
+}
+.cv-links a:not([data-copy-md]):visited {
+  color: #8b5cf6;
+}
+
+/* Tailwind typography defaults blockquote to italic + font-weight 500
+   which reads heavier than body especially with Korean (Pretendard).
+   Bring it down to body scale, drop italic, lighten the side rule. */
+.prose :is(blockquote) {
+  font-size: 0.95em;
+  font-style: normal;
+  font-weight: inherit;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-inline-start: 0.75em;
+  border-inline-start-width: 2px;
+  color: var(--color-muted);
+}
+.prose :is(blockquote p):first-of-type::before,
+.prose :is(blockquote p):last-of-type::after {
+  content: "";
+}
+
+/* Code blocks blend with the surrounding text. They keep the mono
+   stack, so no border or rounding is needed — a very faint tint
+   (derived from foreground so it works for any iterm2 theme) is enough
+   to mark code regions. Shiki uses a single theme and a transformer
+   in src/lib/markdown-plugins.ts strips only its inline background;
+   token colors stay inline so syntax highlighting still works. */
+.prose :is(pre) {
+  font-family: var(--font-mono);
+  background-color: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+  color: var(--color-foreground);
+  padding: 0.75em 1em;
+  border-radius: 0;
+  border: 0;
+}
+.prose :is(code) {
+  font-family: var(--font-mono);
+  background-color: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+  padding: 0 0.25em;
+  border-radius: 0;
+  border: 0;
+  font-weight: inherit;
+  font-size: inherit;
+}
+.prose :is(pre) :is(code) {
+  background-color: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+.prose :is(code)::before,
+.prose :is(code)::after {
+  content: "";
+}
+
+/* Highlight (`==text==` via remark-flexible-markers -> <mark>). Standard
+   highlighter yellow with body text color and a hair of horizontal padding. */
+.prose :is(mark) {
+  background-color: #fef08a;
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0;
+}

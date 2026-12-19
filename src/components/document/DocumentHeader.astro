@@ -1,0 +1,28 @@
+---
+interface Props {
+  hideContact?: boolean;
+}
+
+const { hideContact = false } = Astro.props;
+---
+
+<header class="mt-8 flex flex-wrap items-end justify-between gap-2">
+  <h1 class="text-base font-semibold flex flex-col leading-tight">
+    <span>김현우</span>
+    <span class="text-xs text-muted font-normal"
+      >AI Transformation<span class="hidden sm:inline"> · </span><br
+        class="sm:hidden"
+      />업무 흐름 설계와 도구 개발</span
+    >
+  </h1>
+  {
+    !hideContact && (
+      <address class="not-italic flex flex-col items-end text-xs">
+        <a href="mailto:khw1031@gmail.com">khw1031@gmail.com</a>
+        <a href="https://github.com/khw1031" target="_blank" rel="noopener noreferrer">
+          github.com/khw1031
+        </a>
+      </address>
+    )
+  }
+</header>

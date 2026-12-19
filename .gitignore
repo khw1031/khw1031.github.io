@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.astro/
+.output/
+public/posts/
+public/inbox/
+public/specs/
+
+# local-only content (internal/non-public)
+src/content/inbox/2026-h1-kpi.md
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# test / coverage
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# personal performance-review drafts (sensitive; keep local only)
+src/content/inbox/2026-h1-self-review*.md
+
+# python caches in skills
+.agents/skills/**/__pycache__/
