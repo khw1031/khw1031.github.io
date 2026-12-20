@@ -709,7 +709,7 @@
         <a href="#sec-booking">예약</a>
         <a href="#sec-move">공항 ↔ 호텔</a>
         <a href="#sec-hotel">숙소</a>
-        <a href="#sec-plan" class="nav-new">지도·일정</a>
+        <a href="#sec-plan" class="nav-new">일정·지도</a>
         <a href="#sec-todo">챙길 것</a>
         <a href="./full.html">자세한 조사 기록</a>
         <a href="./shopping/">개인 쇼핑: 게임보이 컬러</a>
@@ -830,15 +830,19 @@
       </div>
     </section>
 
-    <!-- 4. 지도와 일정 -->
+    <!-- 4. 일정 (날마다 흐름 → 지도) -->
     <section class="section" id="sec-plan">
       <div class="section-head">
-        <h2>4. 지도와 일정</h2>
+        <h2>4. 일정</h2>
         <span class="section-sub">하루 한 권역 · 유모차 동선 · 오후엔 카페 · 해 지는 시간 약 16:40</span>
       </div>
 
+      <div class="gm-tabs gm" id="gm-tabs"></div>
+      <noscript><p>일정과 지도는 자바스크립트가 켜져 있어야 보입니다.</p></noscript>
+      <div id="gm-tl" class="gm-tl"></div>
+
       <div id="gm" class="gm-wrap">
-        <div class="gm-tabs gm"></div>
+        <div class="gm-map-head gm"></div>
         <div class="gm-map"></div>
         <div class="gm-legend gm">
           <span>🏨 호텔</span><span>⭐ 포켓몬</span><span>🍣 식당·카페</span>
@@ -848,8 +852,6 @@
           <span><i style="border-color:#f77f00"></i>택시</span>
         </div>
       </div>
-      <noscript><p>지도와 타임라인은 자바스크립트가 켜져 있어야 보입니다.</p></noscript>
-      <div id="gm-tl" class="gm-tl"></div>
 
       <div class="bonus-note" style="margin: 14px 0;">
         <strong>유모차 기본:</strong> 호텔 쪽 지하철은 <strong>아카바네바시역 나카노하시 출구</strong>(오에도선, 이 출구에만 엘리베이터)와 <strong>다이몬역 A1 출구</strong>(아사쿠사선) 엘리베이터를 씁니다. 평일 8~9시대 지하철은 피합니다. 택시(JPN TAXI) 트렁크는 큰 가방 2개 정도라 <strong>짐 + 유모차 2대 + 4명이면 택시 2대나 큰 차</strong>가 필요합니다(1/3 도쿄역 → 호텔, 1/6 호텔 → 신바시). 낮잠은 유모차에서 재우고, 오후마다 카페에서 쉽니다.
@@ -909,7 +911,7 @@
       </div>
 
       <div class="bonus-note" style="margin-top: 14px;">
-        <strong>바꿔 쓰는 날:</strong> 비가 오면 1/5 우에노 동물원 대신 이케부쿠로에 일찍 가서 <strong>선샤인 수족관</strong>(메가토쿄와 같은 건물)을 봅니다. 오다이바(레고랜드·해변공원)는 12/20에 뺐고, 요미우리랜드도 12/20에 뺐고, 1/4은 신바시 오오토야에서 아침을 먹고, 도요스 공원 놀이터와 블루보틀에서 놀고 아리아케 가든 마키즈에서 아이 옷을 본 뒤(12/20 주인) 로얄 가든 카페 & 태번에서 점심을 먹은 뒤 메이지신궁과 시부야로 가서 해가 진 뒤 스크램블 교차로를 건넙니다(12/20 주인, 낮잠 시간은 따로 두지 않음). 미야시타 파크와 히카리에 점심은 이때 뺐습니다. 아이들이 지치면 시부야 스카이를 빼고 파르코에서 더 놀다가 교차로로 갑니다. 호텔 식당과 비싼 식당은 12/20에 동네 맛집으로 바꿨습니다. 도심 불빛은 1/5 아키하바라 뒤 도쿄역 앞 <strong>마루노우치 나카도리 일루미네이션</strong>(무료, 2/14까지 16:00~23:00, <a href="https://www.marunouchi.com/lp/brightholiday2026/" target="_blank" rel="noopener noreferrer">공식</a>)을 걷고 미타선으로 저녁 먹으러 갑니다. 남쪽 끝 히비야 나카도리도 2/28까지 켜져 있습니다. 롯폰기 힐스 케야키자카·66 플라자·모리 정원 불빛은 12/25에 끝나 1월에는 없습니다(<a href="https://www.roppongihills.com/sp/christmashills/" target="_blank" rel="noopener noreferrer">공식</a>). 도쿄역 포켓몬 스토어와 마치 에큐트는 1/5에서 뺐습니다. 아사쿠사 → 수상버스 → 하마리큐 → 쓰키지 코스는 여유를 위해 뺐고 <a href="./full.html#sec-plan">자세한 조사 기록</a>에 있습니다. 확인 못 한 것: 오오토야 1/4 아침 정식이 생선구이인지(날마다 바뀜), 블루보틀 도요스 공원점의 연말연시 영업(공지 못 찾음), 시부야 스카이에서 자기 유모차를 맡기는 곳, 가게마다 유모차 2대를 자리 옆에 둘 수 있는지(공식에 적힌 곳은 폴 보퀴즈뿐).
+        <strong>지금까지 바꾼 것:</strong> 비 올 때와 지칠 때 갈 곳은 위 일정의 단계마다 <strong>대안</strong>으로 붙였습니다. 오다이바(레고랜드·해변공원)는 12/20에 뺐고, 요미우리랜드도 12/20에 뺐고, 1/4은 신바시 오오토야에서 아침을 먹고, 도요스 공원 놀이터와 블루보틀에서 놀고 아리아케 가든 마키즈에서 아이 옷을 본 뒤(12/20 주인) 로얄 가든 카페 & 태번에서 점심을 먹은 뒤 메이지신궁과 시부야로 가서 해가 진 뒤 스크램블 교차로를 건넙니다(12/20 주인, 낮잠 시간은 따로 두지 않음). 미야시타 파크와 히카리에 점심은 이때 뺐습니다. 호텔 식당과 비싼 식당은 12/20에 동네 맛집으로 바꿨습니다. 도심 불빛은 1/5 아키하바라 뒤 도쿄역 앞 <strong>마루노우치 나카도리 일루미네이션</strong>(무료, 2/14까지 16:00~23:00, <a href="https://www.marunouchi.com/lp/brightholiday2026/" target="_blank" rel="noopener noreferrer">공식</a>)을 걷고 미타선으로 저녁 먹으러 갑니다. 남쪽 끝 히비야 나카도리도 2/28까지 켜져 있습니다. 롯폰기 힐스 케야키자카·66 플라자·모리 정원 불빛은 12/25에 끝나 1월에는 없습니다(<a href="https://www.roppongihills.com/sp/christmashills/" target="_blank" rel="noopener noreferrer">공식</a>). 도쿄역 포켓몬 스토어와 마치 에큐트는 1/5에서 뺐습니다. 아사쿠사 → 수상버스 → 하마리큐 → 쓰키지 코스는 여유를 위해 뺐고 <a href="./full.html#sec-plan">자세한 조사 기록</a>에 있습니다. 확인 못 한 것: 오오토야 1/4 아침 정식이 생선구이인지(날마다 바뀜), 블루보틀 도요스 공원점의 연말연시 영업(공지 못 찾음), 시부야 스카이에서 자기 유모차를 맡기는 곳, 가게마다 유모차 2대를 자리 옆에 둘 수 있는지(공식에 적힌 곳은 폴 보퀴즈뿐).
       </div>
       <div class="bonus-note" style="margin-top: 10px;">
         <strong>식당·장소 고르는 기준:</strong> 구글 지도 평점 4.0 이상(12/20 확인). 일정표의 식당마다 노란 <strong>구글 ★</strong> 표시와 같은 동네의 <strong>대안</strong> 2곳을 붙였습니다. 장소는 모두 4.2 이상입니다. 연말연시 영업시간은 대부분 아직 안 올라와서 12/28쯤 다시 확인합니다.

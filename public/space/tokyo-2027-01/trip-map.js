@@ -1,4 +1,4 @@
-// 도쿄 가족여행 게임풍 지도 · 날짜별 경로와 타임라인
+// 도쿄 가족여행 일정 · 날마다 한 줄 흐름(대안은 단계 아래) · 지도는 흐름 아래
 (function () {
   const P = {
     narita:   { n: "나리타 공항 →", ll: [35.7005, 139.8155], ic: "✈️", k: "far" },
@@ -84,7 +84,7 @@
       { m: "taxi", ti: "택시 5~10분 → 시부야 파르코" },
       { t: "14:25", p: "parco", ti: "포켓몬센터 시부야 + 닌텐도 도쿄", g: "포켓몬센터 4.3 (3,243) · 닌텐도 4.5 (4,720)", ds: "파르코 6층 · 오후라 붐빌 수 있음 · 붐비면 그날 번호표", tags: [["pram", "엘리베이터 7대"]], poke: 1 },
       { m: "walk", ti: "걸어서 10~15분 → 스크램블 스퀘어" },
-      { t: "16:00", p: "sky", ti: "시부야 스카이 · 해 질 녘 → 야경 (선택)", g: "4.6 (28,832)", ds: "1/4 해 짐 16:41 · 옥상에서 스크램블 교차로가 내려다보임 · 웹 표 어른 3,400엔(15시 이후 입장) · 미취학 아이 무료 · 1/4 표는 12/21부터 웹 판매(2주 전) · 해 질 녘 시간이 먼저 팔림 · 옥상은 시설이 빌려주는 유모차만(46층 안내, 수량 적음), 아기띠 권장 · 1/4은 평소 영업(단축은 12/31·1/2·1/3) · 안 가면 파르코에서 더 놀다가 교차로로", tags: [["rsv", "12/21부터 웹 예매"], ["pram", "옥상은 대여 유모차만"]], links: [["표", "https://www.shibuya-scramble-square.com/sky/ticket/"]] },
+      { t: "16:00", p: "sky", ti: "시부야 스카이 · 해 질 녘 → 야경 (선택)", g: "4.6 (28,832)", ds: "1/4 해 짐 16:41 · 옥상에서 스크램블 교차로가 내려다보임 · 웹 표 어른 3,400엔(15시 이후 입장) · 미취학 아이 무료 · 1/4 표는 12/21부터 웹 판매(2주 전) · 해 질 녘 시간이 먼저 팔림 · 옥상은 시설이 빌려주는 유모차만(46층 안내, 수량 적음), 아기띠 권장 · 1/4은 평소 영업(단축은 12/31·1/2·1/3)", alt: ["파르코에서 더 놀기 · 아이들이 지치면 시부야 스카이를 빼고 파르코에서 더 놀다가 스크램블 교차로로"], tags: [["rsv", "12/21부터 웹 예매"], ["pram", "옥상은 대여 유모차만"]], links: [["표", "https://www.shibuya-scramble-square.com/sky/ticket/"]] },
       { m: "walk", ti: "걸어서 5분" },
       { t: "17:20", p: "scramble", ti: "스크램블 교차로 (밤)", g: "4.5 (25,810)", ds: "해 진 뒤 전광판이 켜진 교차로를 직접 건너 보기 · 유모차는 사람 물결이 지나간 다음 신호에 · 12/20 주인: 밤에 보기" },
       { m: "walk", ti: "걸어서 5분 (도겐자카 쪽)" },
@@ -99,7 +99,7 @@
       { m: "walk", ti: "걸어서 2분" },
       { t: "10:00", p: "market", ti: "쓰키지 장외시장 · 터렛 커피", g: "장외시장 4.2 (56,568) · 터렛 커피 4.6 (2,312)", ds: "블로그에 나온 곳 · 다마고야키 꼬치(마루타케) · 걸으며 먹기 금지라 가게 앞에서 · 터렛 커피는 작아서 포장(평일 7~17시)", tags: [["pram", "골목이 붐빔"]], links: [["터렛 커피", "https://tabelog.com/tokyo/A1313/A131301/13162482/"], ["시장 달력", "https://www.tsukiji.or.jp/calendar/?date=2027-01"]] },
       { m: "subway", ti: "오에도선 쓰키지시조 → 우에노오카치마치 약 20분 (A6 엘리베이터)" },
-      { t: "11:15", p: "zoo", ti: "우에노 동물원", g: "4.2 (41,417)", ds: "벤텐몬으로 평지 입장 · 서원 → 이솝 다리 끝 엘리베이터 → 동원 · 판다 없음 · 미취학 무료", tags: [["pram", "모노레일 폐지 · 셔틀 11~16시"], ["hist", "공원 남쪽 사이고 동상: 1873 정한론"]] },
+      { t: "11:15", p: "zoo", ti: "우에노 동물원", g: "4.2 (41,417)", alt: ["선샤인 수족관 (이케부쿠로) · 비가 오면 동물원 대신 이케부쿠로에 일찍 가서 봄 · 메가토쿄와 같은 건물 · 1/5 10~18시, 어른 2,600엔 · 만 4세 800엔"], ds: "벤텐몬으로 평지 입장 · 서원 → 이솝 다리 끝 엘리베이터 → 동원 · 판다 없음 · 미취학 무료", tags: [["pram", "모노레일 폐지 · 셔틀 11~16시"], ["hist", "공원 남쪽 사이고 동상: 1873 정한론"]] },
       { m: "walk", ti: "걸어서 5분" },
       { t: "13:00", p: "kahaku", ti: "간식 · 공룡 (선택)", g: "4.5 (30,329)", ds: "박물관 식당 무세이온 공룡 파르페 · 지구관 지하 1층 공룡 화석 · 고등학생 이하 무료", links: [["무세이온", "https://www.seiyoken.co.jp/restaurant/kahaku/index.html"]] },
       { m: "jr", ti: "JR 야마노테선 우에노 → 이케부쿠로 약 20분 (추정) · 또는 택시" },
@@ -111,7 +111,7 @@
       { m: "jr", ti: "JR 아키하바라 → 도쿄역 약 5분 (추정) · 마루노우치 쪽 출구" },
       { t: "17:00", p: "marunaka", ti: "마루노우치 나카도리 일루미네이션 (걸으며 30분)", g: "4.6 (257)", ds: "무료 · 2026-11-12~2027-02-14 · 16:00~23:00 점등 · 유라쿠초~오테마치 약 1.2km 가로수가 샴페인 골드 · 해 진 뒤(16:40쯤)라 바로 켜져 있음 · 남쪽 끝 히비야 나카도리도 2/28까지 16:00~23:00 점등", tags: [["chk", "방한복"]], links: [["공식", "https://www.marunouchi.com/lp/brightholiday2026/"], ["히비야", "https://www.hibiya.tokyo-midtown.com/xmas/"]] },
       { m: "subway", ti: "도에이 미타선 오테마치 → 미타 약 10분 (추정)" },
-      { t: "18:15", p: "takechan", ti: "저녁: 타케짱 꼬치튀김", g: "4.0 (218)", alt: ["츠바메 그릴 도쿄역 다이마루 12층 4.0 (464) · 함박스테이크 · 매일 11~22시", "바르바코아 클라시코 신마루빌딩 6층 4.4 (1,643) · 브라질 슈하스코 · 화 17~23시"], ds: "블로그 식당 · 미타역 A3 2분 · 오사카식 쿠시아게 · 서서 먹는 카운터 8석 + 테이블 20석 · 금연 · 화~금 16:30~ · 카드 안 됨(현금·QR 결제) · 안 되면 다이마루 12층 츠바메 그릴·폴 보퀴즈", tags: [["rsv", "예약 (테이블로)"], ["chk", "연초 영업·아이 동반 확인"]], links: [TB("https://tabelog.com/tokyo/A1314/A131402/13007193/"), ["예약(핫페퍼)", "https://www.hotpepper.jp/strJ000120126/"], ["X 공지", "https://x.com/takechan_mita"]] },
+      { t: "18:15", p: "takechan", ti: "저녁: 타케짱 꼬치튀김", g: "4.0 (218)", alt: ["츠바메 그릴 도쿄역 다이마루 12층 4.0 (464) · 함박스테이크 · 매일 11~22시", "바르바코아 클라시코 신마루빌딩 6층 4.4 (1,643) · 브라질 슈하스코 · 화 17~23시", "폴 보퀴즈 · 도쿄역 다이마루 12층(츠바메 그릴과 같은 층)"], ds: "블로그 식당 · 미타역 A3 2분 · 오사카식 쿠시아게 · 서서 먹는 카운터 8석 + 테이블 20석 · 금연 · 화~금 16:30~ · 카드 안 됨(현금·QR 결제)", tags: [["rsv", "예약 (테이블로)"], ["chk", "연초 영업·아이 동반 확인"]], links: [TB("https://tabelog.com/tokyo/A1314/A131402/13007193/"), ["예약(핫페퍼)", "https://www.hotpepper.jp/strJ000120126/"], ["X 공지", "https://x.com/takechan_mita"]] },
       { m: "taxi", ti: "택시 5분" },
       { t: "19:30", p: "hotel", ti: "호텔 · 에어부산 모바일 체크인(19:05부터)", ds: "4명 붙은 자리로 좌석 지정" },
     ]},
@@ -135,7 +135,8 @@
 
   const root = document.getElementById("gm");
   if (!root || !window.L) return;
-  const tabs = root.querySelector(".gm-tabs");
+  const tabs = document.getElementById("gm-tabs");
+  const mapHead = root.querySelector(".gm-map-head");
   const tl = document.getElementById("gm-tl");
   const map = L.map(root.querySelector(".gm-map"), { zoomControl: true, scrollWheelZoom: false, zoomSnap: 0.25 });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -229,20 +230,29 @@
     return `<div style="--day:${day.color}"><span style="color:${day.color}">${esc(day.label)} ${esc(s.t || "")}</span><br><b>${esc(s.ti)}</b>${s.ds ? `<br>${esc(s.ds)}` : ""}${s.links ? `<br>${linkHtml(s.links)}` : ""}</div>`;
   }
 
+  // 대안 한 줄의 앞쪽 이름만 (평점 "4.0 (1,329)"은 뗀다)
+  const altName = (a) => a.split(" · ")[0].replace(/\s+[\d.]+\s*\([\d,]+\)$/, "");
+
+  // 날마다 한 줄 흐름: 시각 · 장소 · 이동, 단계 바로 아래 대안, 자세한 것은 접어 둔다
   function renderTimeline(day) {
     root.style.setProperty("--day", day.color);
     tl.style.setProperty("--day", day.color);
     let num = 0; const seen = {};
     const items = day.steps.map((s, i) => {
-      if (s.m) { const M = MODE[s.m]; return `<li class="gm-step move" data-i="${i}"><div class="ic">${M.ic}</div><div class="bd"><div class="ti">${esc(s.ti)}</div></div></li>`; }
+      if (s.m) { const M = MODE[s.m]; return `<li class="fl-move" style="--mc:${M.c}"><span class="fl-mi">${M.ic}</span><span class="fl-mt">${esc(s.ti)}</span></li>`; }
       const p = P[s.p]; let n = "";
       if (p.k !== "home" && p.k !== "far") { if (!seen[s.p]) seen[s.p] = ++num; n = seen[s.p]; }
-      const cls = ["gm-step", p.k === "poke" ? "poke" : "", p.k === "food" ? "food" : ""].join(" ");
-      const tags = (s.g ? `<span class="tg g">구글 ★${esc(s.g)}</span>` : "") + (s.tags || []).map(([c, x]) => `<span class="tg ${c}">${esc(x)}</span>`).join("");
-      const alt = s.alt ? `<div class="alt"><b>대안</b>${s.alt.map((a) => `<span>${esc(a)}</span>`).join("")}</div>` : "";
-      return `<li class="${cls}" data-i="${i}" data-p="${s.p}"><div class="ic">${p.ic}<em>${n || (p.k === "home" ? "H" : "")}</em></div><div class="bd"><div class="t">${esc(s.t || "")}</div><div class="ti">${esc(s.ti)}</div>${s.ds ? `<div class="ds">${esc(s.ds)}</div>` : ""}${tags ? `<div>${tags}</div>` : ""}${alt}${s.links ? `<div class="lk">${linkHtml(s.links)}</div>` : ""}</div></li>`;
+      const cls = ["fl-step", p.k === "poke" ? "poke" : "", p.k === "food" ? "food" : "", p.k === "home" ? "home" : ""].join(" ");
+      const quick = (s.tags || []).filter(([c]) => c !== "hist");
+      const tags = (s.g ? `<span class="tg g">구글 ★${esc(s.g)}</span>` : "") + quick.map(([c, x]) => `<span class="tg ${c}">${esc(x)}</span>`).join("");
+      const hist = (s.tags || []).filter(([c]) => c === "hist").map(([c, x]) => `<span class="tg ${c}">${esc(x)}</span>`).join("");
+      const alt = s.alt ? `<div class="fl-alt"><b>대안</b> ${s.alt.map((a) => esc(altName(a))).join(" · ")}</div>` : "";
+      const more = s.ds || s.links || s.alt || hist;
+      const detail = more ? `<details class="fl-more"><summary>자세히</summary>${s.ds ? `<div class="ds">${esc(s.ds)}</div>` : ""}${hist ? `<div>${hist}</div>` : ""}${s.alt ? `<div class="alt"><b>대안 자세히</b>${s.alt.map((a) => `<span>${esc(a)}</span>`).join("")}</div>` : ""}${s.links ? `<div class="lk">${linkHtml(s.links)}</div>` : ""}</details>` : "";
+      return `<li class="${cls}" data-i="${i}"><div class="fl-t">${esc(s.t || "")}</div><div class="fl-dot">${p.ic}${n ? `<em>${n}</em>` : ""}</div><div class="fl-bd"><div class="fl-ti">${esc(s.ti)}</div>${tags ? `<div class="fl-tags">${tags}</div>` : ""}${alt}<div class="fl-act"><button type="button" class="fl-map" data-i="${i}">🗺 지도</button>${detail}</div></div></li>`;
     }).join("");
-    tl.innerHTML = `<div class="gm-tl-head"><h3>${esc(day.label)} · ${esc(day.sub)}</h3><span>항목을 누르면 그 구간을 따라 이동합니다</span></div><ol class="gm-steps">${items}</ol>`;
+    tl.innerHTML = `<div class="gm-tl-head"><h3>${esc(day.label)} · ${esc(day.sub)}</h3><span>대안은 문을 닫았거나 지칠 때 갈 곳 · 지도는 아래</span></div><ol class="fl">${items}</ol>`;
+    mapHead.innerHTML = `🗺 ${esc(day.label)} 지도 <small>번호는 위 일정 순서</small>`;
     const segs = day.segs;
     const arrive = (i) => {
       const s = day.steps[i];
@@ -250,18 +260,17 @@
       const mk = markers[s.p];
       if (mk) { if (mk.getElement()) mk.getElement().classList.add("hl"); mk.setPopupContent(popupHtml(s, day)).openPopup(); }
     };
-    tl.querySelectorAll(".gm-step[data-i]").forEach((el) => el.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
+    tl.querySelectorAll(".fl-map").forEach((el) => el.addEventListener("click", () => {
       const i = +el.dataset.i;
-      tl.querySelectorAll(".gm-step.on").forEach((x) => x.classList.remove("on"));
-      el.classList.add("on");
+      tl.querySelectorAll(".fl-step.on").forEach((x) => x.classList.remove("on"));
+      el.closest(".fl-step").classList.add("on");
       map.closePopup();
       root.scrollIntoView({ behavior: "smooth", block: "start" });
-      const sg = segs.find((g) => g.to === i || g.mi === i);
+      const sg = segs.find((g) => g.to === i);
       if (sg) { travel(sg, () => arrive(sg.to)); return; }
       clearMove();
       const s = day.steps[i];
-      if (s.p) { map.flyTo(P[s.p].ll, 16, { duration: 0.8 }); setTimeout(() => arrive(i), 850); }
+      map.flyTo(P[s.p].ll, 16, { duration: 0.8 }); setTimeout(() => arrive(i), 850);
     }));
   }
 
@@ -276,9 +285,10 @@
       map.fitBounds(L.latLngBounds([...used].filter((k) => k !== "narita").map((k) => P[k].ll)), { padding: [30, 30] });
       clearMove();
       tl.style.setProperty("--day", "#ef476f");
-      tl.innerHTML = `<div class="gm-tl-head"><h3>전체 동선</h3><span>날짜를 누르면 그날 경로와 순서가 나옵니다</span></div>` +
-        `<ol class="gm-steps">${DAYS.map((d) => `<li class="gm-step" data-d="${d.id}" style="--day:${d.color}"><div class="ic" style="background:${d.color};color:#fff">${esc(d.label.slice(0, 3))}</div><div class="bd"><div class="t">${esc(d.label)}</div><div class="ti">${esc(d.sub)}</div><div class="ds">${esc(d.steps.filter((s) => s.p && P[s.p].k !== "home").map((s) => P[s.p].n).filter((v, i, a) => a.indexOf(v) === i).join(" → "))}</div></div></li>`).join("")}</ol>`;
-      tl.querySelectorAll(".gm-step[data-d]").forEach((el) => el.addEventListener("click", () => show(el.dataset.d)));
+      mapHead.innerHTML = `🗺 전체 지도 <small>4일 동선</small>`;
+      tl.innerHTML = `<div class="gm-tl-head"><h3>전체 동선</h3><span>날짜를 누르면 그날 흐름이 나옵니다</span></div>` +
+        `<ol class="fl fl-all">${DAYS.map((d) => `<li class="fl-step" data-d="${d.id}" style="--day:${d.color}"><div class="fl-t">${esc(d.label)}</div><div class="fl-dot" style="background:${d.color};color:#fff">${esc(d.label.slice(0, 3))}</div><div class="fl-bd"><div class="fl-ti">${esc(d.sub)}</div><div class="ds">${esc(d.steps.filter((s) => s.p && P[s.p].k !== "home").map((s) => P[s.p].n).filter((v, i, a) => a.indexOf(v) === i).join(" → "))}</div></div></li>`).join("")}</ol>`;
+      tl.querySelectorAll(".fl-step[data-d]").forEach((el) => el.addEventListener("click", () => show(el.dataset.d)));
       return;
     }
     const day = DAYS.find((d) => d.id === id);
@@ -298,9 +308,12 @@
     renderTimeline(day);
   }
 
-  tabs.innerHTML = `<button class="gm-tab gm" data-id="all" style="--day:#ef476f">전체<small>4일</small></button>` +
-    DAYS.map((d) => `<button class="gm-tab gm" data-id="${d.id}" style="--day:${d.color}">${esc(d.label)}<small>${esc(d.sub)}</small></button>`).join("");
-  tabs.querySelectorAll(".gm-tab").forEach((b) => b.addEventListener("click", () => show(b.dataset.id)));
+  tabs.innerHTML = `<button class="gm-tab gm" data-id="all" style="--day:#ef476f">전체</button>` +
+    DAYS.map((d) => `<button class="gm-tab gm" data-id="${d.id}" style="--day:${d.color}">${esc(d.label)}</button>`).join("");
+  tabs.querySelectorAll(".gm-tab").forEach((b) => b.addEventListener("click", () => {
+    show(b.dataset.id);
+    if (tabs.getBoundingClientRect().top < 0 || tl.getBoundingClientRect().top < 0) tabs.scrollIntoView({ block: "start" });
+  }));
   show("d1");
   zoomCls();
 })();
