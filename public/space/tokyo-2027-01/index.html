@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>도쿄 가족여행 · 챙길 것 (2027.01.03–01.06)</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f1efe8;
+      --ink: #181a1f;
+      --ink-muted: #555b66;
+      --ink-subtle: #7a818f;
+      --border: #e5e2d8;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --good: #0f766e;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(24, 26, 31, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .back-link:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(22px, 3.6vw, 31px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .quick-nav a:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+
+    .quick-nav a.nav-new {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .quick-nav a.nav-new:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verdict-card.primary {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+    }
+
+    .verdict-card.secondary {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #f4fdf9 0%, #ffffff 42%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge.blue { background: var(--accent-soft); color: var(--accent); }
+    .badge.green { background: var(--good-soft); color: var(--good); }
+    .badge.amber { background: var(--warn-soft); color: var(--warn); }
+    .badge.red { background: var(--bad-soft); color: var(--bad); }
+    .badge.gray { background: var(--surface-soft); color: var(--ink-muted); }
+
+    .verdict-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .verdict-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .verdict-price small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .verdict-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .verdict-points {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .verdict-points li { margin-bottom: 4px; }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .callout h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .warn-banner {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      font-size: 13.8px;
+      color: #78350f;
+    }
+
+    .warn-banner strong { color: #451a03; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #faf9f6;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+    }
+    .cta-link:hover {
+      background: #1e40af;
+      text-decoration: none;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 720px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #faf9f6;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: #f8fbff; }
+
+    .flight-time {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sub-text {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .price-cell {
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .bonus-note {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      background: #faf9f6;
+      border-top: 1px solid var(--border);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .info-box li { margin-bottom: 7px; }
+    .info-box strong { color: var(--ink); }
+
+    .budget-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .budget-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .budget-card .label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .budget-card .total {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .budget-card .detail {
+      font-size: 12.8px;
+      color: var(--ink-muted);
+    }
+
+    .plan-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+
+    .plan-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .plan-tab:hover {
+      border-color: #94a3b8;
+      color: var(--ink);
+    }
+
+    .plan-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .itinerary-panel { display: none; }
+    .itinerary-panel.active { display: block; }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-head strong { font-size: 15px; }
+    .day-head .badge { white-space: nowrap; flex-shrink: 0; }
+
+    .day-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.6px;
+      color: var(--ink-muted);
+    }
+
+    .day-steps li { margin-bottom: 5px; }
+    .day-steps strong { color: var(--ink); }
+
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-subtle);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+
+    .verdict-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .verdict-card.pending {
+      border-color: #fde68a;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 42%);
+    }
+
+    .status-cell { white-space: nowrap; }
+
+    details.ref {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      font-size: 13.6px;
+      color: var(--ink-muted);
+    }
+    details.ref summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    details.ref ul { margin: 10px 0 0; padding-left: 18px; }
+    details.ref li { margin-bottom: 6px; }
+
+    .src {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    @media (max-width: 780px) {
+      .verdict-grid,
+      .callout-grid,
+      .split-grid,
+      .budget-strip,
+      .day-grid,
+      .verdict-grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 20px 18px; }
+      .verdict-price { font-size: 20px; }
+    }
+    .map-panel { padding: 16px; }
+    .trip-map { width: 100%; height: auto; display: block; margin-bottom: 12px; background: #fbfaf6; border-radius: 12px; }
+    .trip-map text { font-size: 14px; fill: var(--ink); font-weight: 600; }
+    .trip-map .m-sub { font-size: 12px; fill: var(--ink-muted); font-weight: 500; }
+    .trip-map .m-poke { font-size: 12px; fill: #b45309; font-weight: 700; }
+    .trip-map .m-line { font-size: 12px; font-weight: 600; }
+    .trip-map .m-sea { font-size: 13px; fill: #6a8fb8; }
+    .trip-map .m-spot circle { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+    .trip-map .m-hotel circle { fill: #dc2626; stroke: #fff; stroke-width: 3; }
+    .trip-map .m-hotel text { font-size: 14px; font-weight: 800; }
+    .trip-map .m-legend text { font-size: 12px; font-weight: 600; }
+    .trip-map .r { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 6; }
+    .trip-map .r1 { stroke: #f59e0b; }
+    .trip-map .r2 { stroke: #2563eb; }
+    .trip-map .r3 { stroke: #16a34a; }
+    .trip-map .r4 { stroke: #9333ea; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" />
+  <link rel="stylesheet" href="./trip-map.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back-link" href="./full.html">자세한 조사 기록 →</a>
+      <span>확정 기준 정리: 2026-12-16</span>
+    </div>
+
+    <header class="hero">
+      <div class="hero-eyebrow">Tokyo Family Trip · 2027.01.03 – 01.06</div>
+      <h1>도쿄 가족여행 3박 4일 · 챙길 것</h1>
+      <div class="meta-chips">
+        <span class="chip">성인 2 + 만 4세 쌍둥이 2</span>
+        <span class="chip">출국 1/3(일) 파라타 WE503 11:20</span>
+        <span class="chip">숙소 더 프린스 파크 타워 도쿄 3박</span>
+        <span class="chip">귀국 1/6(수) 에어부산 BX266 19:05</span>
+      </div>
+      <p class="hero-note">
+        항공과 숙소는 모두 예약이 끝났습니다. 이 페이지에는 예약 내용과 출발 전후로 챙길 것만 남겼습니다. 맛집·쇼핑·전자기기·운영일 표 같은 조사 내용은 <a href="./full.html">자세한 조사 기록</a>에 그대로 있습니다.
+      </p>
+      <nav class="quick-nav" aria-label="섹션 바로가기">
+        <a href="#sec-booking">예약</a>
+        <a href="#sec-move">공항 ↔ 호텔</a>
+        <a href="#sec-hotel">숙소</a>
+        <a href="#sec-plan" class="nav-new">지도·일정</a>
+        <a href="#sec-todo">챙길 것</a>
+        <a href="./full.html">자세한 조사 기록</a>
+        <a href="./shopping/">개인 쇼핑: 게임보이 컬러</a>
+      </nav>
+    </header>
+
+    <!-- 1. 예약 -->
+    <section class="section" id="sec-booking">
+      <div class="section-head">
+        <h2>1. 예약</h2>
+        <span class="section-sub">3건 모두 확정 · 4인</span>
+      </div>
+
+      <div class="verdict-grid three">
+        <article class="verdict-card secondary">
+          <span class="badge green">출국 · 파라타 공식 홈페이지</span>
+          <h3 class="verdict-title">파라타항공 WE503</h3>
+          <div class="verdict-price">
+            926,600원
+            <small>신한카드 3개월 할부</small>
+          </div>
+          <ul class="verdict-points">
+            <li>1/3(일) <strong>인천 11:20 → 나리타 13:40</strong></li>
+            <li>위탁수하물 15kg + 기내 10kg × 4 · 사전 좌석 없음</li>
+            <li>인천 출발 터미널은 출발 전 파라타 안내로 확인</li>
+          </ul>
+        </article>
+
+        <article class="verdict-card secondary">
+          <span class="badge green">숙소 · 트립비토즈</span>
+          <h3 class="verdict-title">더 프린스 파크 타워 도쿄</h3>
+          <div class="verdict-price">
+            1,141,046원
+            <small>사전결제 · 도시세 약 7,366원 현장</small>
+          </div>
+          <ul class="verdict-points">
+            <li>1/3(일) 15:00 체크인 → 1/6(수) 12:00 체크아웃</li>
+            <li>디럭스 트윈 금연 · 도쿄타워 뷰 · 침대 2 + 소파베드 2</li>
+            <li>무료 취소 <strong>2027-01-01 23:59(일본 시간)</strong>까지</li>
+          </ul>
+        </article>
+
+        <article class="verdict-card secondary">
+          <span class="badge green">귀국 · 트립닷컴</span>
+          <h3 class="verdict-title">에어부산 BX266</h3>
+          <div class="verdict-price">
+            598,200원
+            <small>신한카드 3개월 할부</small>
+          </div>
+          <ul class="verdict-points">
+            <li>1/6(수) <strong>나리타 19:05 → 인천 22:05</strong></li>
+            <li>위탁수하물 15kg × 4 · 나리타 제1터미널(출발 전 재확인)</li>
+            <li>모바일 체크인·무료 좌석 지정 <strong>1/5(화) 19:05부터</strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="budget-strip">
+        <div class="budget-card">
+          <div class="label">결제한 금액</div>
+          <div class="total">2,665,846원</div>
+          <div class="detail">항공 1,524,800원 + 숙소 1,141,046원</div>
+        </div>
+        <div class="budget-card">
+          <div class="label">3개월 할부일 때 한 달</div>
+          <div class="total">약 888,615원</div>
+          <div class="detail">무이자 기준 · 끝수는 보통 첫 달에 붙음</div>
+        </div>
+        <div class="budget-card">
+          <div class="label">현지에서 더 낼 것</div>
+          <div class="total">도시세 약 7,366원</div>
+          <div class="detail">호텔 현장 결제 · 교통비와 입장료는 별도</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 공항 ↔ 호텔 -->
+    <section class="section" id="sec-move">
+      <div class="section-head">
+        <h2>2. 공항 ↔ 호텔</h2>
+        <span class="section-sub">12/16 조회한 시간표 기준 · 출발 전 다시 확인</span>
+      </div>
+      <div class="split-grid">
+        <div class="info-box">
+          <h3>1/3(일) 나리타 → 호텔</h3>
+          <ul>
+            <li>13:40 도착 → 14:30쯤 입국·짐 찾기</li>
+            <li><strong>N'EX</strong>로 도쿄역(약 1시간) → 택시 약 15분 → 16:15쯤 체크인. 미취학 아동은 어른 1명당 2명까지 무료</li>
+            <li>늦어지면 T1 <strong>16:05 리무진</strong>이 호텔 앞까지(18:15 도착). 어른 3,600엔 / 어린이 1,800엔, 미취학 무료 여부는 확인 필요</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>1/6(수) 호텔 → 나리타</h3>
+          <ul>
+            <li>호텔 앞 리무진은 <strong>12:55가 마지막</strong>(→ T1 15:15)</li>
+            <li>오후까지 놀다 가려면 택시 약 10분으로 신바시 <span lang="ja">第一ホテル東京</span> 정류장 → <strong>15:05 리무진</strong> → 16:55쯤 T1. 리무진버스 예약 Web에서 미리 예약</li>
+            <li>예약이 안 되거나 막히면 택시로 도쿄역(약 15분) → N'EX</li>
+          </ul>
+        </div>
+      </div>
+      <p class="src"><a href="https://www.limousinebus.co.jp/ja/timetable/detail/Narita-Ginza/" target="_blank" rel="noopener noreferrer">리무진 시간표</a> · <a href="https://www.limousinebus.co.jp/ja/line/detail/Narita-Ginza/" target="_blank" rel="noopener noreferrer">노선·요금</a></p>
+    </section>
+
+    <!-- 3. 숙소 -->
+    <section class="section" id="sec-hotel">
+      <div class="section-head">
+        <h2>3. 숙소에서 알아 둘 것</h2>
+        <span class="section-sub">미나토구 시바코엔 4-8-1 · +81-3-5400-1111</span>
+      </div>
+      <div class="panel">
+        <ul class="verdict-points" style="margin: 0; padding: 18px 22px 18px 40px;">
+          <li><strong>역:</strong> 아카바네바시(오에도선, 엘리베이터는 나카노하시 출구만) 2분 · 시바코엔(미타선) 3분 · 다이몬(아사쿠사선) 9분 · JR 하마마쓰초 북쪽 출구에서 무료 셔틀 약 30분 간격</li>
+          <li><strong>답변 기다리는 문의:</strong> 침대 가드, 아이 변기 시트·발판, 체크아웃 뒤 짐 보관, 1/6 리무진 시간</li>
+          <li><strong>예약 때 요청:</strong> 타워 뷰, 가능하면 고층(5~7층 객실이라 보장 안 됨), 소파베드 2개 세팅, 아이 어메니티</li>
+          <li><strong>아이 제한:</strong> 수영장·온천·스파·피트니스는 만 20세 이상만 이용 가능</li>
+          <li><strong>주변:</strong> 도쿄타워 바로 옆 · 시바 공원 약 230m · 조조지 약 270m</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 지도와 일정 -->
+    <section class="section" id="sec-plan">
+      <div class="section-head">
+        <h2>4. 지도와 일정</h2>
+        <span class="section-sub">하루 한 권역 · 유모차 동선 · 오후엔 카페 · 해 지는 시간 약 16:40</span>
+      </div>
+
+      <div id="gm" class="gm-wrap">
+        <div class="gm-tabs gm"></div>
+        <div class="gm-map"></div>
+        <div class="gm-legend gm">
+          <span>🏨 호텔</span><span>⭐ 포켓몬</span><span>🍣 식당·카페</span>
+          <span><i style="border-color:#2a9d8f;border-top-style:dotted"></i>걷기</span>
+          <span><i style="border-color:#3a86ff"></i>지하철</span>
+          <span><i style="border-color:#06a77d"></i>JR</span>
+          <span><i style="border-color:#f77f00"></i>택시</span>
+        </div>
+      </div>
+      <noscript><p>지도와 타임라인은 자바스크립트가 켜져 있어야 보입니다.</p></noscript>
+      <div id="gm-tl" class="gm-tl"></div>
+
+      <div class="bonus-note" style="margin: 14px 0;">
+        <strong>유모차 기본:</strong> 호텔 쪽 지하철은 <strong>아카바네바시역 나카노하시 출구</strong>(오에도선, 이 출구에만 엘리베이터)와 <strong>다이몬역 A1 출구</strong>(아사쿠사선) 엘리베이터를 씁니다. 평일 8~9시대 지하철은 피합니다. 택시(JPN TAXI) 트렁크는 큰 가방 2개 정도라 <strong>짐 + 유모차 2대 + 4명이면 택시 2대나 큰 차</strong>가 필요합니다(1/3 도쿄역 → 호텔, 1/6 호텔 → 신바시). 낮잠은 유모차에서 재우고, 오후마다 카페에서 쉽니다.
+      </div>
+
+      <details class="panel" style="margin-top: 14px; padding: 12px 16px;">
+        <summary style="cursor:pointer;font-weight:700;">호텔에서 가는 시간 표</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>호텔에서</th><th>가는 법</th><th>시간</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>니혼바시(포켓몬센터 DX·카페)</td><td>다이몬역(A1 엘리베이터) 아사쿠사선 → 니혼바시, 갈아타기 없음</td><td>걷기 약 10분 + 10분</td></tr>
+              <tr><td>도쿄역(포켓몬 스토어, 1번가 1층)</td><td>택시 · 또는 시바코엔역 미타선 → 오테마치</td><td>약 15분</td></tr>
+              <tr><td>시부야(포켓몬센터)</td><td>택시 · 또는 JR 하마마쓰초(무료 셔틀) → 야마노테선</td><td>약 20~25분</td></tr>
+              <tr><td>우에노</td><td>아카바네바시역(나카노하시 출구 엘리베이터) 오에도선 → 우에노오카치마치(A6 엘리베이터), 갈아타기 없음</td><td>약 25분</td></tr>
+              <tr><td>스카이트리(포켓몬센터)</td><td>다이몬역 아사쿠사선 → 오시아게, 갈아타기 없음</td><td>약 25분</td></tr>
+              <tr><td>아키하바라(게임보이·디카)</td><td>JR 하마마쓰초 → 야마노테·게이힌토호쿠선 · 우에노에서는 JR 2분</td><td>약 15~20분</td></tr>
+              <tr><td>이케부쿠로(메가토쿄)</td><td>택시 · 또는 JR 하마마쓰초 → 야마노테선</td><td>약 35~40분</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="split-grid" style="margin-top: 14px;">
+        <div class="info-box">
+          <h3>포켓몬 · 예약 없이</h3>
+          <ul>
+            <li><strong>포켓몬센터 시부야 + 닌텐도 도쿄</strong> (파르코 6층) · 1/4 · 붐비면 그날 번호표</li>
+            <li><strong>포켓몬 스토어 도쿄역</strong> (도쿄역 1번가 1층) · 여유 있을 때</li>
+            <li><strong>포켓몬센터 도쿄 DX</strong> (다카시마야 동관 5층) · 1/6 · 1/3은 10:00~19:00, 1/4부터 10:30~21:00</li>
+            <li><strong>포켓몬센터 메가토쿄 + 피카추 스위츠</strong> (이케부쿠로 선샤인시티, 2026-08-24 재개장) · 1/5 오후 · 1/4~6 무료 게임 체험회(접수 16:00까지)</li>
+            <li><strong>요미우리랜드 포켓몬 분수 쇼</strong> (주얼루미네이션) · 1/4 저녁 · 18:00·19:00·20:00 · 포케파크 표 없이 입장권만으로</li>
+            <li><strong>포켓몬센터 스카이트리타운</strong> (아사쿠사선 직통 25분) · 여유 있을 때</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>포켓몬 · 예약 필요 (자동 점검 중)</h3>
+          <ul>
+            <li><strong>포켓몬 카페</strong> (니혼바시) · 1/3~6 만석 · 1/2~1/5 밤 22:05에 다음 날 취소분 보라고 알림</li>
+            <li><strong>포케파크 칸토</strong> (요미우리랜드, 70~80분) · 아이들이 쓸 타운 패스 1/3~6 매진 · 하루 5번 빈자리 확인, 나오면 알림</li>
+            <li><strong>포켓몬 디자인 랩</strong> (시부야, 티셔츠 디자인) · 1/3·1/4는 LINE 추첨 <strong>12/24 23:59 마감</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 14px; padding: 16px 20px;">
+        <h3 style="margin: 0 0 8px; font-size: 15px;">지나가며 알아 둘 역사</h3>
+        <ul class="verdict-points" style="margin: 0; padding-left: 20px;">
+          <li><strong>메이지신궁</strong>(1/4 아침): 1920년에 세웠고 메이지 천황(재위 1867~1912)과 황후를 모십니다. 전사자나 전범을 모시는 곳은 아닙니다. 메이지 시대에 강화도조약(1876), 청일전쟁과 명성황후 시해(1894~95), 러일전쟁(1904~05), 을사늑약(1905), 한일 병합(1910)이 있었습니다.</li>
+          <li><strong>도고 신사</strong>(1/4, 하라주쿠 메이지도리 옆): 1940년에 세웠고 러일전쟁 쓰시마 해전의 해군 제독 도고 헤이하치로를 모십니다. 러일전쟁에서 이긴 일본은 같은 해 을사늑약으로 대한제국의 외교권을 빼앗았습니다.</li>
+          <li><strong>우에노 공원 사이고 다카모리 동상</strong>(1/5, 공원 남쪽 입구): 1898년에 세웠습니다. 사이고는 1873년 조선에 사절을 보내자는 정한론을 주장하다 정부에서 밀려났고, 1877년 세이난 전쟁을 일으켰다가 졌습니다.</li>
+          <li><strong>선샤인시티</strong>(1/5 오후): 스가모 프리즌 자리입니다. 1948년 12월 23일 도조 히데키 등 A급 전범 7명이 여기서 처형됐습니다. 지금은 쇼핑몰이고, 옆 히가시이케부쿠로 중앙공원에 "영구 평화를 바라며" 비석이 있습니다.</li>
+          <li><strong>도쿄타워</strong>(1/3): 1958년에 완공했습니다. 철재 일부가 한국전쟁에 쓰인 미군 전차 고철이라고 알려져 있습니다.</li>
+          <li>A급 전범 14명을 합사한 <strong>야스쿠니 신사</strong>(구단시타)는 일정에 넣지 않았습니다.</li>
+        </ul>
+      </div>
+
+      <div class="bonus-note" style="margin-top: 14px;">
+        <strong>바꿔 쓰는 날:</strong> 비가 오면 1/5 우에노 동물원 대신 이케부쿠로에 일찍 가서 <strong>선샤인 수족관</strong>(메가토쿄와 같은 건물)을 봅니다. 오다이바(레고랜드·해변공원)는 12/20에 뺐고, 1/4 오후는 시부야 미야시타 파크에서 놀다가 요미우리랜드로 갑니다(편도 1시간쯤, 낮잠 시간은 따로 두지 않음). 아이들이 지치면 요미우리랜드를 빼고 호텔에서 걸어서 10분인 다이몬의 소바집 <strong>사라시나 누노야</strong>(1874년부터, 평일 11:00~20:30, 수요일 휴무, <a href="https://r.gnavi.co.jp/garv900/" target="_blank" rel="noopener noreferrer">그루나비</a>)에서 저녁을 먹습니다. 호텔 식당과 비싼 식당은 12/20에 동네 맛집으로 바꿨습니다. 도쿄역 포켓몬 스토어와 마치 에큐트는 1/5에서 뺐습니다. 아사쿠사 → 수상버스 → 하마리큐 → 쓰키지 코스는 여유를 위해 뺐고 <a href="./full.html#sec-plan">자세한 조사 기록</a>에 있습니다. 확인 못 한 것: 빵과 에스프레소와의 1/4 영업과 아이 자리, 히카리에 가게들의 1/4 영업, 가게마다 유모차 2대를 자리 옆에 둘 수 있는지(공식에 적힌 곳은 폴 보퀴즈뿐).
+      </div>
+    </section>
+
+    <!-- 5. 챙길 것 -->
+    <section class="section" id="sec-todo">
+      <div class="section-head">
+        <h2>5. 챙길 것</h2>
+        <span class="section-sub">날짜 순서 · 항목을 눌러 체크할 수 있습니다</span>
+      </div>
+      <div class="checklist" id="checklist">
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[답변 오면]</strong> 프린스 파크 타워 메일 답변 확인: 침대 가드, 아이 변기 시트·발판, 짐 보관, 1/6 리무진.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[가끔, 선택] 포켓몬 카페 취소분:</strong> 1/3~1/6 모두 만석(12/16). 온라인 취소는 전날 22:00까지라 <strong>전날 22시 무렵</strong>과 당일 아침에 <a href="https://reserve.pokemon-cafe.jp/" target="_blank" rel="noopener noreferrer">공식 예약</a>을 4명으로 다시 보기. 못 잡아도 포켓몬센터 DX는 예약 없이 들어감.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[가끔, 선택] 포케파크 칸토 취소표:</strong> 타운 패스(아이 3,000엔~)가 1/3~1/6 모두 매진. 풀리면 1/5로. 일본 사이트는 일본 전화번호 인증이 필요해 영어 사이트(추첨)·여행사 상품도 함께 확인.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[12/24 23:59까지, 선택]</strong> 시부야 포켓몬 디자인 랩 1/4 이용 LINE 추첨 신청(결과 12/25). <a href="https://shop.pokemon.co.jp/ja/shop/pokemoncenter-shibuya/news/202612/000751.html" target="_blank" rel="noopener noreferrer">공지</a></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[예약] 식당:</strong> 1/3 저녁 <strong>몬자 오에도 사카이</strong>(쓰키시마, 6인 박스석, 온라인이나 전화 050-5485-6501, <a href="https://r.gnavi.co.jp/gawm900/" target="_blank" rel="noopener noreferrer">그루나비</a>) · 1/4 점심 디즈니 하베스트 마켓(<a href="https://www.tablecheck.com/shops/disney-harvest-market/reserve" target="_blank" rel="noopener noreferrer">TableCheck</a>) · 1/5 아침 <strong>스시쿠니</strong>(전화 03-3545-8234, 8~14시, 4인 테이블로, <a href="https://tabelog.com/tokyo/A1313/A131301/13108127/" target="_blank" rel="noopener noreferrer">타베로그</a>) · 1/5 저녁 <strong>타케짱</strong>(테이블석으로, 연초 영업과 아이 동반 확인, <a href="https://www.hotpepper.jp/strJ000120126/" target="_blank" rel="noopener noreferrer">핫페퍼</a>. 안 되면 다이마루 12층 폴 보퀴즈 <a href="https://www.tablecheck.com/ja/shops/pbtpaulbocuse/reserve" target="_blank" rel="noopener noreferrer">TableCheck</a>) · 1/6 아침 <strong>팡메종</strong>, 1/6 점심 <strong>츠지한</strong> 무로마치점은 예약 없이 줄(<a href="https://tabelog.com/tokyo/A1301/A130101/13265877/" target="_blank" rel="noopener noreferrer">타베로그</a>).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] 큰 차:</strong> 짐 + 유모차 2대 + 4명은 택시 1대에 안 들어감. 1/3 도쿄역 → 호텔, 1/4 호텔 → 요미우리랜드 → 호텔(편도 1시간쯤, 왕복이라 큰 차를 기다리게 하는 것도 견줘 보기), 1/6 호텔 → 신바시 리무진 정류장을 택시 2대로 할지, 호텔에 큰 차(점보 택시)를 부탁할지 정하기.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전, 선택] 요미우리랜드 표:</strong> 놀이기구는 안 타서 입장권만(어른 1,800엔 · 만 4세 1,000엔, 창구). 온라인은 어른 1,600엔 · 아이 800엔이지만 よみランCLUB 가입이 필요. <a href="https://www.yomiuriland.com/charge/" target="_blank" rel="noopener noreferrer">요금</a></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[12/21~, 선택]</strong> 시부야 스카이 날짜 지정권(14일 전부터 판매, 만 5세 이하 무료). 1/4 해 질 녘은 요미우리랜드라 이번 일정에는 안 씀.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] 예약:</strong> 1/6 리무진(<span lang="ja">第一ホテル東京</span> 15:05 → 나리타 T1, 4인) · 1/3 N'EX 온라인 구매 · 팀랩은 갈 때만 시간 지정 예매.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] 서류:</strong> 여권 4개, Visit Japan Web 입국 등록(4인), 아이 생년월일 확인 서류.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] 짐:</strong> 아이 태블릿에 영상 저장(파라타 기내 모니터 없을 수 있음), 걷기 편한 신발, 장갑, 핫팩. 보조배터리는 기내 휴대만.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전날] 포켓몬센터 공지:</strong> 혼잡하면 전날 정리권 공지가 올라옴. 시부야·도쿄역·DX 공지 확인.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] 파라타 온라인 체크인:</strong> 사전 좌석을 사지 않았으니 체크인이 열리면 바로 네 자리 붙여 앉기.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[1/1 23:59 전]</strong> 숙소 무료 취소 마감. 일정이 바뀌면 이때까지.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[1/5 화 19:05부터]</strong> 에어부산 모바일 체크인·무료 좌석 지정: 4명 붙은 자리로.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[1/6 수 나리타]</strong> 짐 부치기 전에 출국장 면세 키오스크에서 여권 스캔. 면세로 산 물건은 모두 갖고 있어야 함.</span>
+        </label>
+      </div>
+    </section>
+
+    <footer>
+      <span>최종 업데이트: 2026년 12월 20일 · 시간표와 요금은 바뀔 수 있으니 가기 전에 공식 사이트를 다시 확인하세요.</span>
+      <a href="./">khw1031.github.io/space/tokyo-2027-01/</a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach((box) => {
+      box.addEventListener('change', () => {
+        box.closest('.check-item').classList.toggle('checked', box.checked);
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./trip-map.js"></script>
+</body>
+</html>

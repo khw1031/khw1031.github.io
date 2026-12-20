@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>도쿄 가족여행 · 자세한 조사 기록 (2027.01.03–01.06)</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f1efe8;
+      --ink: #181a1f;
+      --ink-muted: #555b66;
+      --ink-subtle: #7a818f;
+      --border: #e5e2d8;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --good: #0f766e;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(24, 26, 31, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .back-link:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(22px, 3.6vw, 31px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .quick-nav a:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+
+    .quick-nav a.nav-new {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .quick-nav a.nav-new:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verdict-card.primary {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+    }
+
+    .verdict-card.secondary {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #f4fdf9 0%, #ffffff 42%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge.blue { background: var(--accent-soft); color: var(--accent); }
+    .badge.green { background: var(--good-soft); color: var(--good); }
+    .badge.amber { background: var(--warn-soft); color: var(--warn); }
+    .badge.red { background: var(--bad-soft); color: var(--bad); }
+    .badge.gray { background: var(--surface-soft); color: var(--ink-muted); }
+
+    .verdict-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .verdict-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .verdict-price small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .verdict-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .verdict-points {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .verdict-points li { margin-bottom: 4px; }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .callout h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .warn-banner {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      font-size: 13.8px;
+      color: #78350f;
+    }
+
+    .warn-banner strong { color: #451a03; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #faf9f6;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+    }
+    .cta-link:hover {
+      background: #1e40af;
+      text-decoration: none;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 720px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #faf9f6;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: #f8fbff; }
+
+    .flight-time {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sub-text {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .price-cell {
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .bonus-note {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      background: #faf9f6;
+      border-top: 1px solid var(--border);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .info-box li { margin-bottom: 7px; }
+    .info-box strong { color: var(--ink); }
+
+    .budget-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .budget-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .budget-card .label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .budget-card .total {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .budget-card .detail {
+      font-size: 12.8px;
+      color: var(--ink-muted);
+    }
+
+    .plan-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+
+    .plan-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .plan-tab:hover {
+      border-color: #94a3b8;
+      color: var(--ink);
+    }
+
+    .plan-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .itinerary-panel { display: none; }
+    .itinerary-panel.active { display: block; }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-head strong { font-size: 15px; }
+    .day-head .badge { white-space: nowrap; flex-shrink: 0; }
+
+    .day-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.6px;
+      color: var(--ink-muted);
+    }
+
+    .day-steps li { margin-bottom: 5px; }
+    .day-steps strong { color: var(--ink); }
+
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-subtle);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+
+    .verdict-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .verdict-card.pending {
+      border-color: #fde68a;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 42%);
+    }
+
+    .status-cell { white-space: nowrap; }
+
+    details.ref {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      font-size: 13.6px;
+      color: var(--ink-muted);
+    }
+    details.ref summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    details.ref ul { margin: 10px 0 0; padding-left: 18px; }
+    details.ref li { margin-bottom: 6px; }
+
+    .src {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    @media (max-width: 780px) {
+      .verdict-grid,
+      .callout-grid,
+      .split-grid,
+      .budget-strip,
+      .day-grid,
+      .verdict-grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 20px 18px; }
+      .verdict-price { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back-link" href="./">← 요약 페이지로</a>
+      <span>최종 정리: 2026-12-16 · 운영일은 공식 사이트 기준(아래 출처)</span>
+    </div>
+
+    <header class="hero">
+      <div class="hero-eyebrow">Tokyo Family Trip · Confirmed Bookings &amp; Itinerary</div>
+      <h1>도쿄 가족여행 3박 4일 · 확정 예약과 일정</h1>
+      <div class="meta-chips">
+        <span class="chip">일정: 2027.01.03(일) – 01.06(수)</span>
+        <span class="chip">인원: 성인 2 + 만 4세 쌍둥이 2</span>
+        <span class="chip">숙소: 더 프린스 파크 타워 도쿄 (시바코엔) · 예약 완료</span>
+        <span class="chip">귀국: 에어부산 BX266 · 확정</span>
+        <span class="chip">출국: 파라타 WE503 · 확정</span>
+      </div>
+      <p class="hero-note">
+        숙소와 왕복 항공편 예약이 모두 끝났습니다. 일정은 도쿄타워 바로 옆 시바코엔의 더 프린스 파크 타워 도쿄를 거점으로 짰습니다. 키즈카페 같은 실내 놀이 공간과 디즈니는 빼고 <strong>맛있는 것, 아이들과 밖에서 보는 도쿄, 신기한 것</strong>을 기준으로 골랐고, 연초 휴무와 요일 휴관을 날짜별로 확인해 배치했습니다.
+      </p>
+      <nav class="quick-nav" aria-label="섹션 바로가기">
+        <a href="#sec-booking">예약 현황</a>
+        <a href="#sec-hotel">숙소</a>
+        <a href="#sec-open">날짜별 운영 확인</a>
+        <a href="#sec-plan" class="nav-new">4일 일정</a>
+        <a href="#sec-food">맛집</a>
+        <a href="#sec-shop">쇼핑 리스트</a>
+        <a href="#sec-tech">전자기기</a>
+        <a href="#sec-camera">레트로 디카</a>
+        <a href="./shopping/" class="nav-new">개인 쇼핑: 게임보이 컬러</a>
+        <a href="#sec-todo">남은 할 일</a>
+      </nav>
+    </header>
+
+    <!-- 1. 예약 현황 -->
+    <section class="section" id="sec-booking">
+      <div class="section-head">
+        <h2>1. 예약 현황</h2>
+        <span class="section-sub">확정 3건</span>
+      </div>
+
+      <div class="verdict-grid three">
+        <article class="verdict-card secondary">
+          <span class="badge green">예약 완료 · 트립비토즈</span>
+          <h3 class="verdict-title">더 프린스 파크 타워 도쿄 3박</h3>
+          <div class="verdict-price">
+            1,141,046원
+            <small>사전결제 · 도시세 약 7,366원은 현장 결제</small>
+          </div>
+          <ul class="verdict-points">
+            <li>1/3(일) 15:00 체크인 → 1/6(수) 12:00 체크아웃</li>
+            <li>디럭스 트윈 금연 · <strong>도쿄타워 뷰</strong> · 5~7층 · 38㎡ · 싱글 침대 2개 + 싱글 소파베드 2개 · 조식 불포함</li>
+            <li><strong>무료 취소 2027-01-01 23:59(일본 시간)까지</strong>, 이후 전액 부과</li>
+          </ul>
+        </article>
+
+        <article class="verdict-card secondary">
+          <span class="badge green">확정 · 트립닷컴</span>
+          <h3 class="verdict-title">귀국 에어부산 BX266</h3>
+          <div class="verdict-price">
+            598,200원
+            <small>신한카드 3개월 할부 · 4인</small>
+          </div>
+          <ul class="verdict-points">
+            <li>1/6(수) <strong>나리타 19:05 → 인천 22:05</strong></li>
+            <li>실속항공권 · 4인 위탁수하물 15kg씩 포함</li>
+            <li>모바일 체크인·무료 좌석 지정: <strong>1/5(화) 19:05부터</strong>(출발 24시간 전)</li>
+          </ul>
+        </article>
+
+        <article class="verdict-card secondary">
+          <span class="badge green">확정 · 파라타 공식 홈페이지</span>
+          <h3 class="verdict-title">출국 파라타항공 WE503</h3>
+          <div class="verdict-price">
+            926,600원
+            <small>신한카드 3개월 할부 · 4인</small>
+          </div>
+          <ul class="verdict-points">
+            <li>1/3(일) <strong>인천 11:20 → 나리타 13:40</strong></li>
+            <li>컴포트 할인 운임 · 4인 위탁수하물 15kg + 기내 10kg씩 포함</li>
+            <li>12/16 발권 · 예매 후 24시간(12/17 11:05)까지 무료 취소, 이후 환불 수수료 최대 8만 원</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="budget-strip">
+        <div class="budget-card">
+          <div class="label">확정 금액 (숙소 + 왕복 항공)</div>
+          <div class="total">2,665,846원</div>
+          <div class="detail">숙소 1,141,046원 + 항공 1,524,800원</div>
+        </div>
+        <div class="budget-card">
+          <div class="label">왕복 항공 (4인)</div>
+          <div class="total">1,524,800원</div>
+          <div class="detail">출국 파라타 926,600원 + 귀국 에어부산 598,200원</div>
+        </div>
+        <div class="budget-card">
+          <div class="label">현지에서 더 낼 것</div>
+          <div class="total">도시세 약 7,366원</div>
+          <div class="detail">호텔 현장 결제 · 공항 교통비와 일정 비용은 별도</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 항공 -->
+    <section class="section" id="sec-flights">
+      <div class="section-head">
+        <h2>2. 항공편</h2>
+        <span class="section-sub">출국과 귀국 항공사가 다릅니다 · 공항 터미널은 출발 전 항공사 안내로 다시 확인</span>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구간</th>
+                <th>편명</th>
+                <th>시간</th>
+                <th>상태</th>
+                <th>메모</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>출국</strong><span class="sub-text">1/3(일)</span></td>
+                <td>파라타항공 WE503</td>
+                <td class="flight-time">인천 11:20 → 나리타 13:40</td>
+                <td class="status-cell"><span class="badge green">확정</span></td>
+                <td>파라타 공식 홈페이지 · 위탁수하물 15kg + 기내 10kg × 4. 인천 출발 터미널은 출발 전 파라타 안내로 확인. 사전 좌석은 사지 않았으니 온라인 체크인이 열리면 네 자리 붙여 앉기. 기내 모니터가 없을 수 있으니 태블릿에 영상 저장</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>귀국</strong><span class="sub-text">1/6(수)</span></td>
+                <td>에어부산 BX266</td>
+                <td class="flight-time">나리타 19:05 → 인천 22:05</td>
+                <td class="status-cell"><span class="badge green">확정</span></td>
+                <td>실속항공권 · 위탁수하물 15kg × 4. 나리타 제1터미널(예전 안내 기준, 출발 전 재확인). 1/5(화) 19:05부터 모바일 체크인·무료 좌석 지정 → 네 자리 붙여 앉기</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bonus-note">
+          <strong>공항 ↔ 호텔:</strong> ① <strong>리무진버스</strong>(<span lang="ja">日比谷・銀座エリア⇔成田空港</span> 노선)가 호텔 앞 정류장(<span lang="ja">ザ・プリンスパークタワー東京</span>)에 서지만, 이 정류장에 서는 편은 일부입니다. 12/16에 조회한 시간표로 <strong>1/3 나리타 T1 출발 12:55·16:05</strong>(→ 호텔 15:05·18:15), <strong>1/6 호텔 출발은 12:55가 마지막</strong>(→ T1 15:15)입니다. 같은 노선의 신바시 <span lang="ja">第一ホテル東京</span> 정류장은 1/6 15:05 출발(→ T1 16:55)이 있습니다. 요금 어른 3,600엔 / 어린이 1,800엔(<strong>미취학 아동 무료 규정은 확인 필요</strong>). 호텔에서 탈 때도 리무진버스 예약 Web에서 미리 예약합니다. 1/3은 하코네 에키덴 교통 통제로 일부 편이 팰리스호텔 정류장을 지나치지만 이 호텔 정류장은 영향이 없습니다. <span class="src"><a href="https://www.limousinebus.co.jp/ja/line/detail/Narita-Ginza/" target="_blank" rel="noopener noreferrer">노선·요금</a> · <a href="https://www.limousinebus.co.jp/ja/timetable/detail/Narita-Ginza/" target="_blank" rel="noopener noreferrer">시간표</a> · <a href="https://www.limousinebus.co.jp/ja/information/detail/b6ic15jhew2jjrbm8biazv4j/" target="_blank" rel="noopener noreferrer">1/3 교통 통제</a></span><br />
+          ② <strong>N'EX</strong>(나리타 익스프레스)로 도쿄역까지 약 1시간 → 택시 약 15분(또는 JR 하마마쓰초 + 호텔 무료 셔틀). ③ 게이세이 액세스특급은 갈아타지 않고 도에이 아사쿠사선 다이몬역까지 가지만 1시간 30분 안팎 걸리고, 다이몬역에서 호텔까지 걸어서 약 9분입니다. JR과 게이세이 모두 <strong>미취학 아동은 어른과 함께면 무료</strong>(어른 1명당 2명까지)입니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 숙소 -->
+    <section class="section" id="sec-hotel">
+      <div class="section-head">
+        <h2>3. 숙소 · 더 프린스 파크 타워 도쿄 (예약 완료)</h2>
+        <span class="section-sub">미나토구 시바코엔 4-8-1 · 걸어서 아카바네바시역(오에도선) 2분 · 시바코엔역(미타선) 3분 · 다이몬역(아사쿠사선·오에도선) 9분 · JR 하마마쓰초역 12분 <a href="https://www.princehotels.co.jp/parktower/faq/" target="_blank" rel="noopener noreferrer">호텔 안내</a></span>
+      </div>
+
+      <div class="split-grid" style="margin-top: 0;">
+        <div class="info-box">
+          <h3><span class="badge green">객실</span> 예약 내용</h3>
+          <ul>
+            <li><strong>디럭스 트윈룸 금연 · 도쿄타워 뷰</strong>(뷰는 확정, 층은 5~7층으로 낮은 편) · 38.02㎡ · 조식 불포함</li>
+            <li>싱글 침대 2개 + <strong>싱글 소파베드 2개</strong> → 네 명이 한 자리씩 · 성인 2 + 만 4세 2</li>
+            <li>3박 <strong>1,141,046원</strong> 사전결제(트립비토즈) + 도시세 약 7,366원은 현장 결제(1인 1박 150엔, 만 12세 미만 면제)</li>
+            <li>체크인 15:00 / 체크아웃 12:00. 체크아웃 뒤 짐은 호텔에 맡기고 마지막 날 일정</li>
+            <li><strong>무료 취소 2027-01-01 23:59(일본 시간)까지</strong>, 이후 취소하면 전액 부과</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3><span class="badge blue">요청</span> 호텔에 요청·문의한 것 (12/16)</h3>
+          <ul>
+            <li><strong>예약할 때 요청:</strong> 타워 뷰 객실, 가능하면 고층(<strong>보장되지는 않음</strong>), 소파베드 2개 세팅, 아이 어메니티</li>
+            <li><strong>메일로 문의, 답변 대기</strong> <span class="badge amber">확인 필요</span>: 침대 가드, 아이 변기 시트·발판, 체크아웃 뒤 짐 보관, 1/6 리무진 시간</li>
+            <li><strong>수영장·온천·스파·피트니스는 만 20세 이상만</strong>(호텔 정책) → 아이들은 이용할 수 없습니다. 만 13세 미만은 클럽 라운지 17:30까지(라운지 포함 요금제일 때만)</li>
+            <li><strong>JR 하마마쓰초역 북쪽 출구 ↔ 호텔 무료 셔틀:</strong> 대략 30분 간격(평일 9~20시대, 토일·공휴일 8~22시대), 예약 없음 <span class="src"><a href="https://www.princehotels.co.jp/parktower/access/" target="_blank" rel="noopener noreferrer">시간표</a></span></li>
+            <li><strong>주변:</strong> 도쿄타워 바로 옆. 시바 공원 약 230m, 조조지 약 270m</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 날짜별 운영 확인 -->
+    <section class="section" id="sec-open">
+      <div class="section-head">
+        <h2>4. 날짜별 운영 확인 (연초 휴무 · 요일 휴관)</h2>
+        <span class="section-sub">2026-12-16 공식 사이트 기준 · 1/3 일 · 1/4 월 · 1/5 화 · 1/6 수</span>
+      </div>
+
+      <div class="warn-banner">
+        <strong>일정을 바꾼 이유 네 가지:</strong> ① <strong>일본과학미래관은 리뉴얼 공사로 2026-10-01부터 2027-04-23까지 휴관</strong>이라 이번에는 못 갑니다. ② 오다이바의 <strong>유니콘 건담 실물 크기 상은 2026-08-31 전시를 끝내고 철거</strong>됐습니다(후속 전시 발표 없음). ③ <strong>우에노 동물원에는 이제 판다가 없습니다</strong>(2026-01-27 중국 반환). ④ 우에노 동물원과 국립과학박물관은 <strong>1/4(월) 휴관</strong>, 쓰키지 장외시장은 <strong>1/1~1/4 휴무</strong>입니다.
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>장소</th>
+                <th>1/3 (일)</th>
+                <th>1/4 (월)</th>
+                <th>1/5 (화)</th>
+                <th>1/6 (수)</th>
+                <th>시간 · 요금(어른 / 만 4세) · 출처</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>우에노 동물원</strong></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td class="status-cell"><span class="badge red">휴원</span></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td>9:30–17:00(입장 16:00까지) · 600엔 / 무료 · 판다 없음 <span class="src"><a href="https://www.tokyo-zoo.net/file/calendar_2026_ueno.pdf" target="_blank" rel="noopener noreferrer">달력</a> · <a href="https://www.tokyo-zoo.net/ueno/panda/index.html" target="_blank" rel="noopener noreferrer">판다 안내</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>국립과학박물관</strong> (우에노)</td>
+                <td class="status-cell"><span class="badge green">개관</span></td>
+                <td class="status-cell"><span class="badge red">휴관</span></td>
+                <td class="status-cell"><span class="badge green">개관</span></td>
+                <td class="status-cell"><span class="badge green">개관</span></td>
+                <td>9:00–17:00(입장 16:30까지) · 상설전 630엔 / 미취학 무료 <span class="src"><a href="https://www.kahaku.go.jp/riyou/nyukan-annai/calendar.html" target="_blank" rel="noopener noreferrer">달력</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>일본과학미래관</strong> (오다이바)</td>
+                <td class="status-cell" colspan="4"><span class="badge red">리뉴얼 휴관 (2027-04-23 재개관)</span></td>
+                <td><span class="src"><a href="https://www.miraikan.jst.go.jp/en/news/general/202503273946.html" target="_blank" rel="noopener noreferrer">공식 공지</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>하마리큐 정원</strong></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td class="status-cell"><span class="badge green">개원</span></td>
+                <td>9:00–17:00(입장 16:30까지) · 300엔 / 무료 · 1/2~3 매사냥 시연·사자춤 행사 <span class="src"><a href="https://www.tokyo-park.or.jp/park/hama-rikyu/" target="_blank" rel="noopener noreferrer">공원</a> · <a href="https://www.tokyo-park.or.jp/association/assets/8gardens_newyear_pressrelease20261125.pdf" target="_blank" rel="noopener noreferrer">신년 행사</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>수상버스</strong> 아사쿠사 → 하마리큐</td>
+                <td class="status-cell"><span class="badge green">운항</span></td>
+                <td class="status-cell"><span class="badge green">운항</span></td>
+                <td class="status-cell"><span class="badge green">운항</span></td>
+                <td class="status-cell"><span class="badge green">운항</span></td>
+                <td>아사쿠사 출발 <strong>11:40 · 14:20</strong>, 약 35분 · 1,180엔(정원 입장료 포함) / 어른 1명당 1~5세 1명 무료 · 하마리큐는 내리기만 가능, 예약 없이 아사쿠사 발권기 <span class="src"><a href="https://www.suijobus.co.jp/price/" target="_blank" rel="noopener noreferrer">시간·요금</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>쓰키지 장외시장</strong></td>
+                <td class="status-cell"><span class="badge red">휴무</span></td>
+                <td class="status-cell"><span class="badge red">휴무</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td>일반 손님은 9:00–14:00 · 휴무일에도 가게별로 여는 곳이 있음(스시잔마이 본점은 연중 24시간) <span class="src"><a href="https://www.tsukiji.or.jp/calendar/?date=2027-01" target="_blank" rel="noopener noreferrer">2027 달력</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>도쿄타워</strong> 메인 덱</td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td>9:00–23:00(입장 22:30까지) · 1,500엔 / 600엔 · 정기 휴무 없음, 연초 특별 시간은 확인 필요 <span class="src"><a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">요금</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>시부야 스카이</strong></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td>보통 10:00–22:30 · 온라인 2,700엔(15시 전)/3,400엔(15시부터) · <strong>만 5세 이하 무료</strong> · 날짜 지정권 14일 전부터 판매 · 강풍·악천후 때 옥상 폐쇄 <span class="src"><a href="https://www.shibuya-scramble-square.com/sky/" target="_blank" rel="noopener noreferrer">공식</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>메이지신궁</strong></td>
+                <td class="status-cell"><span class="badge amber">매우 혼잡</span></td>
+                <td class="status-cell"><span class="badge green">개문</span></td>
+                <td class="status-cell"><span class="badge green">개문</span></td>
+                <td class="status-cell"><span class="badge green">개문</span></td>
+                <td>작년 기준 1/4 6:40–17:30, 1/5부터 6:40–16:20(2027년 시간은 아직 미발표) · 무료 <span class="src"><a href="https://www.meijijingu.or.jp/hatsumoude/" target="_blank" rel="noopener noreferrer">하쓰모데 안내</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>센소지 · 나카미세</strong></td>
+                <td class="status-cell"><span class="badge amber">매우 혼잡</span></td>
+                <td class="status-cell"><span class="badge green">평소</span></td>
+                <td class="status-cell"><span class="badge green">평소</span></td>
+                <td class="status-cell"><span class="badge green">평소</span></td>
+                <td>본당 6:30–17:00(10~3월) · 경내 무료 · 1/1~3은 인파 통제 · 나카미세 가게는 대개 9:30 전후 문을 엶(가게마다 다름, 확인 필요) <span class="src"><a href="https://www.senso-ji.jp/" target="_blank" rel="noopener noreferrer">센소지</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>팀랩 플래닛</strong> (도요스)</td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td>8:00–22:00 · 3,800엔 전후(날짜별 변동) / 4~12세 1,500엔 · 시간 지정 예매 필수 <span class="src"><a href="https://planets.teamlab.art/tokyo/" target="_blank" rel="noopener noreferrer">공식</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>선샤인 수족관</strong> (이케부쿠로)</td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td class="status-cell"><span class="badge green">영업</span></td>
+                <td>1/3 9:30–18:00, 1/4~6 10:00–18:00 · 1/4~6 2,600엔 / 4세 이상 800엔 · '하늘을 나는 펭귄' 수조 <span class="src"><a href="https://sunshinecity.jp/aquarium/ticket/" target="_blank" rel="noopener noreferrer">요금</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>도쿄역 캐릭터 스트리트</strong></td>
+                <td class="status-cell"><span class="badge green">10:00–20:30</span></td>
+                <td class="status-cell"><span class="badge green">평소</span></td>
+                <td class="status-cell"><span class="badge green">평소</span></td>
+                <td class="status-cell"><span class="badge green">평소</span></td>
+                <td>지하 라멘 스트리트도 1/3 영업(로쿠린샤 7:30–23:00) <span class="src"><a href="https://www.tokyoeki-1bangai.co.jp/_statics_cms/news/261211/hour1.pdf" target="_blank" rel="noopener noreferrer">도쿄역 이치방가이 연말연시 시간</a></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 4일 일정 -->
+    <section class="section" id="sec-plan">
+      <div class="section-head">
+        <h2>5. 3박 4일 일정 (시바코엔 거점 · 디즈니·키즈카페 제외)</h2>
+        <span class="section-sub">해 지는 시간 약 16:40 · 하루 한 권역 · 오후에 쉬는 시간 넣음</span>
+      </div>
+
+      <div class="callout-grid" style="margin-bottom: 14px;">
+        <div class="callout">
+          <h3>시바코엔 거점</h3>
+          <p><strong>도쿄타워·시바 공원이 걸어서 바로</strong>입니다. 오에도선(아카바네바시 2분)으로 <strong>요요기·쓰키시마</strong>, 미타선(시바코엔 3분)으로 <strong>오테마치(도쿄역)</strong>, 아사쿠사선(다이몬 9분)으로 <strong>아사쿠사</strong>에 갈아타지 않고 갑니다. JR은 하마마쓰초(무료 셔틀). 가까운 거리는 택시가 편합니다.</p>
+        </div>
+        <div class="callout">
+          <h3>요일 배치</h3>
+          <p>도착일(1/3) 저녁은 걸어서 <strong>도쿄타워 야경</strong>, 우에노가 쉬는 월요일(1/4)은 <strong>메이지신궁·시부야·도쿄역</strong>, 화요일(1/5)에 <strong>우에노 동물원·과학박물관</strong>, 쓰키지가 여는 수요일(1/6)에 <strong>아사쿠사 → 배 → 하마리큐 → 쓰키지</strong>를 넣었습니다.</p>
+        </div>
+        <div class="callout">
+          <h3>마지막 날 시간</h3>
+          <p>19:05 출발이라 17:00까지 나리타 도착이 목표입니다. 호텔 앞에서 타는 리무진은 1/6 <strong>12:55가 마지막</strong>이라, 짐을 찾아 택시로 신바시 <span lang="ja">第一ホテル東京</span> 정류장에 가서 <strong>15:05 리무진(→ T1 16:55)</strong>을 탑니다. 정확한 시간은 확인 필요.</p>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-head">
+            <strong>Day 1 · 1/3(일) 도착 · 도쿄타워 야경</strong>
+            <span class="badge gray">가볍게</span>
+          </div>
+          <ul class="day-steps">
+            <li>11:20 인천 출발(WE503) → <strong>13:40 나리타</strong>(도착 터미널은 출발 전 파라타 안내로 확인)</li>
+            <li>14:30 입국·짐 찾기 → N'EX로 도쿄역(약 1시간) → 택시 약 15분 → <strong>16:15쯤 체크인</strong>, 잠깐 휴식</li>
+            <li><em>입국이 늦어지면 T1 16:05 리무진이 호텔 앞까지 갑니다(18:15 도착, 1/3 시간표 기준 · 확인 필요)</em></li>
+            <li>17:15 걸어서 시바 공원 쪽으로(5~10분) → 조조지 앞에서 불 켜진 도쿄타워 올려다보기 → <strong>도쿄타워 메인 덱 야경</strong>(만 4세 600엔). 호텔이 바로 옆이라 아이들이 지치면 바로 돌아옴</li>
+            <li>저녁: 호텔 안 중국요리 <strong>요메이덴</strong>(17시부터, 미취학 아이 원플레이트) 또는 오에도선 아카바네바시 → 쓰키시마 직통(약 10분) <strong>몬자야키</strong>(1/3 연초 영업 확인 필요)</li>
+            <li>20:00 호텔, 일찍 쉬기</li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <strong>Day 2 · 1/4(월) 메이지신궁 · 시부야 · 도쿄역 야경</strong>
+            <span class="badge blue">밖에서 보는 도쿄</span>
+          </div>
+          <ul class="day-steps">
+            <li>08:30 호텔 근처에서 아침 → 오에도선 아카바네바시 → 요요기(직통 약 12분) → 걸어서 약 5분 메이지신궁 북쪽 참배길</li>
+            <li>09:30 <strong>메이지신궁</strong> 숲길 산책(본전까지 자갈길 약 10분 · 유모차보다 걷기·아기띠). 1/4는 3일보다 한산</li>
+            <li>11:30 하라주쿠역에서 시부야로 이동(JR 한 정거장) → 점심 → <strong>시부야 스크램블 교차로</strong>와 하치코 동상. 위에서 내려다보면 아이들이 더 신기해함</li>
+            <li>14:00 택시 약 20분으로 호텔 복귀(또는 JR 야마노테선 하마마쓰초 + 무료 셔틀), <strong>낮잠</strong></li>
+            <li>16:00 미타선 시바코엔 → 오테마치(직통 약 10분) → <strong>16:40 해 질 녘 도쿄역</strong>: 빨간 벽돌 마루노우치 역사, <strong>신칸센 구경</strong>(입장권으로 플랫폼에 들어가 출발하는 신칸센 보기, 입장권 요금은 현장 확인)</li>
+            <li>저녁: 도쿄역 지하 <strong>라멘 스트리트</strong>(로쿠린샤 쓰케멘) 또는 <strong>구로카쓰테이 돈카츠</strong> → 캐릭터 스트리트에서 토미카·프라레일숍, 포켓몬 스토어 구경 → 택시 약 15분 호텔</li>
+            <li><em>바꿔도 되는 것: 도쿄역 대신 해 질 녘 <strong>시부야 스카이</strong>(만 5세 이하 무료, 바람 강하면 옥상 폐쇄)</em></li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <strong>Day 3 · 1/5(화) 우에노 동물원 · 국립과학박물관</strong>
+            <span class="badge green">동물과 공룡</span>
+          </div>
+          <ul class="day-steps">
+            <li>08:45 택시 약 5분(또는 무료 셔틀)으로 하마마쓰초 → JR 야마노테·게이힌토호쿠선 우에노(약 15분) · 오에도선 아카바네바시 → 우에노오카치마치 직통(약 25분)도 됨</li>
+            <li>09:30 <strong>우에노 동물원</strong> 개원 시간에 입장: 동원(고릴라·호랑이·코끼리) → 서원(기린·하마). 판다는 없음. 미취학 무료</li>
+            <li>12:00 점심: 우에노 세이요켄(화요일 영업) 또는 우에노 숲 안 식당</li>
+            <li>13:30 <strong>국립과학박물관</strong>: 지구관의 공룡 화석, 동물 박제 전시. 미취학 무료 · 입장 16:30까지</li>
+            <li>15:30 <strong>아메요코</strong> 시장 골목 산책, 과일 꼬치·길거리 간식(연초 영업 확인 필요)</li>
+            <li>17:00 저녁: 우에노 <strong>이즈에이 본점 장어</strong>(1/4부터 평소 영업) → 오에도선 우에노오카치마치 → 아카바네바시 직통, 또는 JR 하마마쓰초 + 택시로 호텔</li>
+            <li><em>아이들이 일찍 지치면 박물관만 보고 복귀. 아빠 혼자 시간이 나면 우에노 → 아키하바라 JR 2분(아래 전자기기·디카)</em></li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <strong>Day 4 · 1/6(수) 아사쿠사 → 배 → 하마리큐 → 쓰키지 → 귀국</strong>
+            <span class="badge amber">19:05 출발</span>
+          </div>
+          <ul class="day-steps">
+            <li>08:00 체크아웃, 짐은 호텔에 맡김(짐 보관은 호텔에 문의 중)</li>
+            <li>08:15 걸어서 다이몬역(약 9분) → 아사쿠사선 아사쿠사(직통 약 20분) → <strong>센소지</strong> 가미나리몬·본당(1/4부터 평소 인파)</li>
+            <li>09:30 <strong>나카미세 길거리 음식</strong>: 아사쿠사 고코노에 아게만주, 기무라야 닌교야키, 11시부터 가게쓰도 점보 멜론빵</li>
+            <li>11:20 아즈마바시 옆 승선장 → <strong>11:40 수상버스</strong>로 스미다강을 따라 약 35분 → 하마리큐 도착(정원 입장료 포함 요금 · 승선권은 아사쿠사 발권기에서만 판매)</li>
+            <li>12:15 <strong>하마리큐 정원</strong> 산책: 고층 빌딩 아래 바다 정원, 오리 연못</li>
+            <li>13:00 걸어서 10~15분 <strong>쓰키지 장외시장</strong> 점심(1/6 영업 · 14시 전후로 닫는 가게 많음): 다마고야키 꼬치, 초밥</li>
+            <li>14:15 택시 약 10~15분으로 호텔 → 짐 찾기 → <strong>14:45 택시 약 10분</strong>, 신바시 <span lang="ja">第一ホテル東京</span> 정류장 → <strong>15:05 리무진</strong> → 16:55쯤 나리타 T1 → <strong>19:05 BX266</strong> (1/6 시간표 기준, 예약 필요 · 확인 필요)</li>
+            <li><em>호텔 앞에서 바로 타는 리무진은 12:55(→ T1 15:15)가 마지막이라 이 일정과는 맞지 않습니다. 리무진 예약이 안 되거나 길이 막히면 택시로 도쿄역(약 15분) → N'EX</em></li>
+            <li><em>11:40 배를 놓치면 다음 배는 14:20이라 너무 늦습니다. 그때는 아사쿠사선으로 히가시긴자까지 와서 걸어서 쓰키지만 갑니다</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="info-box">
+          <h3><span class="badge blue">대안</span> 날씨가 나쁘거나 체력이 남을 때</h3>
+          <ul>
+            <li><strong>팀랩 플래닛 도쿄(도요스):</strong> 물 위를 걷는 디지털 아트. 놀이 공간이 아니라 "신기한 것"에 가까움. 시간 지정 예매 필수, 4~12세 1,500엔. 비 오는 날 Day 2 오후 대체용</li>
+            <li><strong>선샤인 수족관(이케부쿠로):</strong> 머리 위로 펭귄이 하늘을 나는 듯한 옥외 수조. 비 오면 Day 2 대체용</li>
+            <li><strong>유리카모메 맨 앞자리 야경:</strong> 신바시역(호텔에서 택시 약 10분)에서 무인 열차 맨 앞에 앉아 레인보우브리지를 한 바퀴 돌아 오다이바 해변공원(약 15분). 건담 상은 철거돼서 야경만 보고 돌아오는 짧은 저녁 코스</li>
+            <li><strong>시바 공원·조조지 산책:</strong> 호텔 바로 앞 공원과 절. 도쿄타워를 배경으로 사진 찍기 좋고, 아침이나 저녁에 가볍게 걷기 좋음</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3><span class="badge gray">뺀 것</span> 이번 일정에서 제외한 곳</h3>
+          <ul>
+            <li><strong>일본과학미래관:</strong> 2027-04-23까지 리뉴얼 휴관</li>
+            <li><strong>오다이바 유니콘 건담:</strong> 2026-08-31 전시 종료·철거</li>
+            <li><strong>디즈니, 아소보노 같은 키즈카페, 레고랜드 디스커버리 센터:</strong> 실내 놀이 공간보다 밖에서 보고 먹는 여행으로 정해서 제외</li>
+            <li><strong>1/3 아사쿠사·메이지신궁:</strong> 하쓰모데 인파 통제 기간이라 1/4 이후로 미룸</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 맛집 -->
+    <section class="section" id="sec-food">
+      <div class="section-head">
+        <h2>6. 동선별 맛집</h2>
+        <span class="section-sub">영업 확인 = 2027 연초 공지를 공식 사이트에서 확인한 곳 · 아이 의자 유무는 모두 현장 확인 필요</span>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>날 · 지역</th>
+                <th>가게 · 음식</th>
+                <th>영업</th>
+                <th>메모</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Day 2</strong><span class="sub-text">도쿄역 지하</span></td>
+                <td><strong>도쿄 라멘 스트리트</strong><span class="sub-text">로쿠린샤 쓰케멘 외</span></td>
+                <td class="status-cell"><span class="badge green">연초 영업</span></td>
+                <td>로쿠린샤 1/3 7:30–23:00, 1/4부터 평소 시간. 같은 층 <strong>구로카쓰테이</strong>(가고시마 흑돼지 돈카츠, 1/3 10–22시), 기요켄 슈마이 도시락도 있음 <span class="src"><a href="https://www.tokyoeki-1bangai.co.jp/_statics_cms/news/261211/hour1.pdf" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 1</strong><span class="sub-text">호텔 안</span></td>
+                <td><strong>중국요리 요메이덴</strong> (<span lang="ja">陽明殿</span>)<span class="sub-text">중국요리 · 미취학 아이 원플레이트</span></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td>17–22시. 미취학 아이용 원플레이트(가라아게·새우튀김·볶음밥 등, 보통 2,500엔). 첫날 지쳤을 때 호텔 밖으로 안 나가도 됨. 1/3 영업은 확인 필요 <span class="src"><a href="https://www.princehotels.co.jp/parktower/plan/youmeiden/kids/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 1</strong><span class="sub-text">쓰키시마 · 아카바네바시에서 오에도선 직통</span></td>
+                <td><strong>몬자 근도 본점</strong> (<span lang="ja">もんじゃ近どう</span>)<span class="sub-text">몬자야키 · 오코노미야키</span></td>
+                <td class="status-cell"><span class="badge amber">1/3 확인 필요</span></td>
+                <td>평일 17–22시, 주말 11:30–22시, 온라인 예약 가능. 철판이 뜨거우니 아이 자리는 철판에서 먼 쪽. 아이들은 오코노미야키·야키소바를 더 잘 먹음. 연초 휴무는 확인 필요 <span class="src"><a href="https://www.hotpepper.jp/strJ000103075/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 1</strong><span class="sub-text">쓰키시마 · 대안</span></td>
+                <td><strong>쓰키시마 몬자 모헤지 본점</strong></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td>평일 점심 10:45–15:00, 저녁 17–23시 <span class="src"><a href="https://r.gnavi.co.jp/2t5cvya20000/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 3</strong><span class="sub-text">우에노</span></td>
+                <td><strong>이즈에이 본점</strong> (<span lang="ja">伊豆栄</span>)<span class="sub-text">장어덮밥</span></td>
+                <td class="status-cell"><span class="badge green">1/4부터 평소</span></td>
+                <td>시노바즈 연못 앞. 마지막 주문 19:15. 아이 동반 편의는 확인 필요 <span class="src"><a href="https://www.izuei.co.jp/wp-content/uploads/2026/12/newyearholiday_hours2027.pdf" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 3</strong><span class="sub-text">우에노 점심</span></td>
+                <td><strong>우에노 세이요켄</strong> (<span lang="ja">上野精養軒</span>)<span class="sub-text">경양식 · 오므라이스 · 하야시라이스</span></td>
+                <td class="status-cell"><span class="badge green">화요일 영업</span></td>
+                <td>평일 11–17시, 월요일 휴무. 동물원·박물관 사이라 동선이 짧음. 박물관 안 레스토랑 '무세이온'도 대안 <span class="src"><a href="https://www.seiyoken.co.jp/restaurant/landaulet" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 4</strong><span class="sub-text">아사쿠사 나카미세 주변</span></td>
+                <td><strong>아사쿠사 고코노에</strong>(아게만주) · <strong>기무라야 닌교야키 본점</strong> · <strong>아사쿠사 가게쓰도</strong>(점보 멜론빵)</td>
+                <td class="status-cell"><span class="badge green">매일</span></td>
+                <td>고코노에 9:30부터, 기무라야 9:30–18:30, 가게쓰도 평일 11시부터(다 팔리면 마감). 나카미세는 걸으며 먹지 말고 가게 앞에서 먹는 것이 예절 <span class="src"><a href="https://www.asakusa-kagetudo.com/" target="_blank" rel="noopener noreferrer">가게쓰도</a> · <a href="https://rurubu.jp/andmore/spot/80011337" target="_blank" rel="noopener noreferrer">기무라야</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>Day 4</strong><span class="sub-text">쓰키지 장외시장</span></td>
+                <td><strong>마루타케</strong>(다마고야키 꼬치) · <strong>스시잔마이 본점</strong>(초밥)</td>
+                <td class="status-cell"><span class="badge green">1/6 영업</span></td>
+                <td>마루타케 다마고야키 꼬치 약 150엔, 평일 ~14:30. 스시잔마이 본점은 연중 24시간이라 늦게 도착해도 안전. 시장 안은 걸으며 먹기 금지라 가게 앞에서 <span class="src"><a href="https://www.kiyomura.co.jp/store/detail/1" target="_blank" rel="noopener noreferrer">스시잔마이</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>아무 날</strong><span class="sub-text">긴자</span></td>
+                <td><strong>긴자 기무라야</strong><span class="sub-text">단팥빵(안팡) 원조</span></td>
+                <td class="status-cell"><span class="badge green">1/2부터</span></td>
+                <td>긴자 4-5-7, 10–20시, 12/31·1/1만 휴무. 아침이나 간식용 <span class="src"><a href="https://www.ginzakimuraya.jp/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>아무 날</strong><span class="sub-text">니혼바시</span></td>
+                <td><strong>가네코 한노스케 니혼바시 본점</strong><span class="sub-text">에도마에 텐동</span></td>
+                <td class="status-cell"><span class="badge green">1/2부터</span></td>
+                <td>1/2~3 10–21시. 줄이 1~2시간이라 문 열 때 가는 것이 아니면 아이와는 어려움 <span class="src"><a href="https://kaneko-hannosuke.com/information/2026-2027/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>아무 날</strong><span class="sub-text">아사쿠사 ROX 4층</span></td>
+                <td><strong>구라스시 아사쿠사 글로벌 기함점</strong><span class="sub-text">회전초밥</span></td>
+                <td class="status-cell"><span class="badge gray">확인 필요</span></td>
+                <td>평일 11시부터. 접시 5장마다 캡슐 장난감 게임(빗쿠라퐁), 한국어 메뉴. 아이와 초밥 먹기 가장 편한 곳 <span class="src"><a href="https://r.gnavi.co.jp/pgdbw9gg0000/menu1/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>참고</strong><span class="sub-text">긴자</span></td>
+                <td><strong>긴자 바이린</strong>(돈카츠) · <strong>시세이도 팔러 긴자</strong>(오므라이스·파르페)</td>
+                <td class="status-cell"><span class="badge amber">연초 휴무 가능</span></td>
+                <td>바이린은 작년에 1/1~5 휴무, 시세이도 팔러 카페는 월요일 휴무. 2027 일정은 전화로 확인 필요</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 쇼핑 리스트 -->
+    <section class="section" id="sec-shop">
+      <div class="section-head">
+        <h2>7. 쇼핑 리스트</h2>
+        <span class="section-sub">동선 위 가게 기준 · 품목은 많이들 사는 것, 가격은 매장마다 다름</span>
+      </div>
+
+      <div class="warn-banner">
+        <strong>면세 방식이 바뀌었습니다 (2026-11-01부터 환급 방식):</strong> 가게에서는 <strong>세금 포함 가격으로 결제</strong>하고 여권을 보여 주며 환급 받을 방법(카드 등)을 등록합니다. 같은 가게·같은 날 <strong>세전 5,000엔 이상</strong>이면 대상입니다. 출국할 때 <strong>짐을 부치기 전에</strong> 나리타 출국장 면세 키오스크에서 여권을 스캔해야 하고, 산 물건을 모두 갖고 있어야 합니다(영수증 하나에서 한 개라도 빠지면 그 영수증 전체 환급 안 됨). 일본에서 먹거나 쓴 소모품은 제외. 환급은 나중에 가게나 대행사가 등록한 방법으로 돌려줍니다. 자동 입국 게이트를 쓰면 입국 도장을 따로 요청해 두면 좋습니다.
+        <span class="src"><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html" target="_blank" rel="noopener noreferrer">관광청</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00050.html" target="_blank" rel="noopener noreferrer">출국 절차</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm" target="_blank" rel="noopener noreferrer">세관</a></span>
+      </div>
+
+      <div class="split-grid" style="margin-top: 0;">
+        <div class="info-box">
+          <h3><span class="badge blue">드럭스토어</span> 어른용</h3>
+          <ul>
+            <li><strong>발·몸:</strong> 휴족시간(발 쿨링 시트), 동전 파스(로이히츠보코)</li>
+            <li><strong>위장·상비약:</strong> 카베진, 오타이산, 이브(진통제) · 복용법은 약사에게 확인</li>
+            <li><strong>눈:</strong> 로토 안약 계열</li>
+            <li><strong>피부:</strong> 비오레 UV 선크림, 멜라노 CC, 하다라보, 룰루룬 마스크팩</li>
+            <li><strong>어디서:</strong> 돈키호테 긴자 본관, 마쓰모토키요시 긴자 8초메(10–22시). 호텔에서 택시 약 10분</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3><span class="badge green">아이</span> 간식 · 캐릭터</h3>
+          <ul>
+            <li><strong>탈것 장난감:</strong> 토미카·프라레일 → 도쿄역 캐릭터 스트리트 <strong>토미카·프라레일숍</strong></li>
+            <li><strong>캐릭터:</strong> 포켓몬 스토어, 치이카와랜드, 산리오, 미피, 반다이 가샤폰(캡슐 장난감) 공식점 → 모두 도쿄역 캐릭터 스트리트</li>
+            <li><strong>아이 간식·식품:</strong> 호빵맨 후리카케·과자, 아이용 카레(레토르트), 동물 모양 과자 → 돈키호테, 슈퍼</li>
+            <li><strong>아이 생활용품:</strong> 캐릭터 칫솔·치약, 무히(벌레 물림·가려움 연고) 아이용</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3><span class="badge amber">식품</span> 선물 · 집에서 먹을 것</h3>
+          <ul>
+            <li><strong>도쿄 과자:</strong> 도쿄바나나(도쿄역 지하 도쿄바나나 매장 <span lang="ja">東京ばな奈s</span>), 일본 한정 킷캣, 가루비·글리코 전문점(도쿄역 지하)</li>
+            <li><strong>쓰키지(Day 4):</strong> 가쓰오부시, 김, 다시 팩, 칼 같은 주방용품</li>
+            <li><strong>긴자 기무라야:</strong> 단팥빵은 당일 간식, 포장 과자는 선물용</li>
+            <li>액체·젤(소스, 드레싱)은 부치는 짐에 넣기. 면세로 산 것은 공항 키오스크 전까지 손에 들고</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3><span class="badge gray">가게</span> 동선 위 쇼핑 장소</h3>
+          <ul>
+            <li><strong>돈키호테 긴자 본관:</strong> 긴자 8-10, 호텔에서 택시 약 10분, 7:00–다음날 1:00, 면세 가능 <span class="src"><a href="https://livejapan.com/en/spot/lj0003593" target="_blank" rel="noopener noreferrer">출처</a></span></li>
+            <li><strong>도쿄역 캐릭터 스트리트:</strong> 1/3 10:00–20:30, 1/4부터 평소 <span class="src"><a href="https://www.tokyoeki-1bangai.co.jp/_statics_cms/news/261211/hour1.pdf" target="_blank" rel="noopener noreferrer">출처</a></span></li>
+            <li><strong>긴자 하쿠힌칸:</strong> 긴자 8초메 장난감 백화점(구경·구매용). 돈키호테 긴자 본관과 같이 들르기 좋음</li>
+            <li><strong>나리타 공항:</strong> 출국 심사 뒤에도 과자·캐릭터 매장 있음. 마지막 날 짐이 많으면 여기서</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 전자기기 -->
+    <section class="section" id="sec-tech">
+      <div class="section-head">
+        <h2>8. 전자기기 좋아하면 가볼 곳</h2>
+        <span class="section-sub"><a href="./shopping/">게임보이 컬러 개인 쇼핑 리스트·확인 체크리스트 →</a> · 아키하바라는 우에노에서 JR 2분 · 하마마쓰초에서 JR 약 10분 · 1/3(일)은 작은 가게가 많이 쉼</span>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>가게</th>
+                <th>위치</th>
+                <th>영업</th>
+                <th>볼 것</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>요도바시 멀티미디어 아키바</strong></td>
+                <td>JR 아키하바라역 바로 옆</td>
+                <td>9:30–22:00 · 매일</td>
+                <td>층 하나가 카메라·오디오·PC 한 분야. 처음 가면 여기부터 <span class="src"><a href="https://www.yodobashi.com/ec/store/0018/index.html" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>아키하바라 라디오회관</strong></td>
+                <td>전기가 출구 앞</td>
+                <td>10:00–20:00(가게마다 다름)</td>
+                <td>피규어·레트로 게임·전자 부품 가게가 층마다 <span class="src"><a href="https://www.gltjp.com/ja/directory/item/14502/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>아키하바라 라디오센터</strong></td>
+                <td>전기가 출구 옆 JR 고가 아래</td>
+                <td>가게마다 다름(확인 필요)</td>
+                <td>좁은 골목에 부품 노점이 붙어 있는 옛 아키하바라 분위기. 2026년에도 영업 중(일부 가게 이전·폐점) <span class="src"><a href="https://www.gdm.or.jp/crew/2026/0324/627918" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>도쿄 라디오데파트</strong></td>
+                <td>소토칸다 1-10-11</td>
+                <td>가게마다, 대개 11–19시</td>
+                <td>부품·공구 전문 빌딩. 일요일·연초에 쉬는 가게 있음 <span class="src"><a href="https://www.gdm.or.jp/crew/2026/1027/658138" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>아키즈키 전자통상</strong></td>
+                <td>소토칸다 1-8-3</td>
+                <td><span class="badge red">12/30~1/3 휴무</span> 1/4부터 영업</td>
+                <td>전자 공작 부품·키트 <span class="src"><a href="https://akizukidenshi.com/catalog/pages/news.aspx" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>소프맵 AKIBA</strong></td>
+                <td>아키하바라역 주변 여러 관</td>
+                <td>대개 11–20시(작년 1/2~3 정상 영업)</td>
+                <td>중고 PC·카메라·게임기 <span class="src"><a href="https://akiba-pc.watch.impress.co.jp/docs/sp/2073700.html" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>빅카메라 유라쿠초</strong></td>
+                <td>유라쿠초역 1분 · 호텔에서 미타선 시바코엔 → 히비야(3정거장)</td>
+                <td>10:00–21:00 · 매일</td>
+                <td>숙소에서 가기 쉬운 대형 매장. Day 2 도쿄역 가는 길이나 저녁에 잠깐 들르기 좋음 <span class="src"><a href="https://livejapan.com/ja/in-tokyo/in-pref-tokyo/in-ginza/spot-lj0054068/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>요도바시 신주쿠 니시구치 본점</strong></td>
+                <td>신주쿠역 서쪽 출구</td>
+                <td>9:30–22:00(연초 변경 가능)</td>
+                <td>카메라 매장이 특히 큼 <span class="src"><a href="https://www.yodobashi.com/ec/store/0011/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bonus-note">
+          <strong>면세 팁:</strong> 여권 실물을 꼭 들고 가고, 같은 가게·같은 날 세전 5,000엔 이상이면 대상입니다. 2026-11-01부터는 일단 세금을 내고 출국할 때 공항 키오스크를 거쳐 돌려받는 방식이라, 면세품은 짐으로 부치기 전에 공항 키오스크부터 들릅니다. 일본 내수용 전자제품은 전압(100V 전용 여부)과 메뉴 언어를 확인하세요.
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 레트로 디카 -->
+    <section class="section" id="sec-camera">
+      <div class="section-head">
+        <h2>9. 레트로 디카(올드 디지털 카메라) 싸게 구하는 곳</h2>
+        <span class="section-sub">일본에서도 오래된 CCD 똑딱이 인기가 올라 2026년 중고가가 크게 올랐음 · 예전처럼 몇백 엔은 기대하기 어려움</span>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>가게</th>
+                <th>위치 · 가는 법</th>
+                <th>영업</th>
+                <th>특징</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>하드오프 아키하바라 1호점</strong></td>
+                <td>소토칸다 3-11-2 록빌딩</td>
+                <td>11:00–20:00 · 매일</td>
+                <td>2층 카메라, <strong>지하 1층 정크 코너</strong>. 아키하바라에서 디카를 볼 때 첫 번째 <span class="src"><a href="https://www.hardoff.co.jp/shop/detail/?p=101062" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>신주쿠 기타무라 사진기점</strong> (카메라 기타무라 본점)</td>
+                <td>신주쿠 3-26-14</td>
+                <td>10:00–21:00</td>
+                <td><strong>3층 전체가 정크 카메라·렌즈</strong>(디지털 정크 따로), 4층 중고. 2026년 첫 판매는 1/2~5에 했음 <span class="src"><a href="https://kitamuracamera.jp/ja" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>카메라 기타무라 아키하바라 중고매입센터</strong></td>
+                <td>아키하바라역 2분, 4층 판매</td>
+                <td>10:30–19:30 · 1/1~2 휴무</td>
+                <td>중고 카메라 <span class="src"><a href="https://store.kitamura.jp/kitamura/detail/4309/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>하드오프 우에노 오카치마치점</strong> · <strong>우에노 역전점</strong></td>
+                <td>우에노 4-6-6 / 우에노 4-10-7 4층</td>
+                <td>11:00–20:00</td>
+                <td>Day 3 우에노 동선 바로 옆. 오카치마치점은 3층이 거의 정크 <span class="src"><a href="https://www.hardoff.co.jp/shop/detail/?p=101084" target="_blank" rel="noopener noreferrer">오카치마치</a> · <a href="https://www.hardoff.co.jp/shop/detail/?p=101144" target="_blank" rel="noopener noreferrer">역전</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>하드오프 카메라관 기치조지</strong></td>
+                <td>기치조지역 북쪽 출구 5분</td>
+                <td>11:00–20:00 · 매일</td>
+                <td>하드오프 첫 카메라 전문점. 시간이 따로 날 때만(호텔에서 약 50분) <span class="src"><a href="https://www.hardoff.co.jp/shop/detail/?p=115001" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>후지야 카메라 정크관</strong> (나카노)</td>
+                <td>나카노 5-63-5 · 나카노 브로드웨이 안이 아니라 선몰 근처 길가</td>
+                <td>10:30–20:30 · 연초 일정 확인 필요</td>
+                <td>정크 카메라 전문. 본점(나카노 5-61-1)은 중고 일반 <span class="src"><a href="https://www.fujiya-camera.co.jp/shop/abouts/pg/1c-ca-access/" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>하드오프 학예대학 역전점</strong></td>
+                <td>메구로구 다카반 2-15-12</td>
+                <td>11:00–20:00</td>
+                <td>가게 안내에 "인기 컴팩트 디카 다수" <span class="src"><a href="https://www.hardoff.co.jp/shop/detail/?p=101126" target="_blank" rel="noopener noreferrer">출처</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>레몬샤</strong> · <strong>맵카메라</strong></td>
+                <td>긴자·신주쿠·아키하바라 / 니시신주쿠</td>
+                <td>레몬샤 10:30–19:30 · 맵카메라 확인 필요</td>
+                <td>상태 좋은 고급 중고 위주. 싼 정크용은 아님 <span class="src"><a href="https://www.lemonsha.com/" target="_blank" rel="noopener noreferrer">레몬샤</a></span></td>
+              </tr>
+              <tr>
+                <td><strong>트레저 팩토리 · 세컨드 스트리트</strong></td>
+                <td>도심 매장 다수</td>
+                <td>-</td>
+                <td><span class="badge gray">확인 필요</span> 도심 매장은 옷 위주라 카메라 재고는 확인 못 함</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bonus-note">
+          <strong>살 때 확인할 것:</strong> ① <strong>정크(<span lang="ja">ジャンク</span>)</strong>는 작동 보증·반품이 없습니다. 배터리를 넣어 켜 보고 한 장 찍어 봐도 되는지 물어보세요(일본어로 <span lang="ja">動作確認</span>). 렌즈 곰팡이·뿌연 김, 줌이 나오는지, 화면을 봅니다. ② 배터리·충전기가 빠진 경우가 많습니다. 충전기 라벨에 <strong>INPUT 100–240V</strong>가 있으면 한국에서 플러그 어댑터만 있으면 됩니다. 아키하바라에서 호환 배터리를 살 수 있습니다. ③ 메모리 카드 종류(xD, 메모리스틱, CF, SD)를 보고, 아주 오래된 기종은 2GB·4GB 넘는 SD를 못 읽을 수 있습니다. ④ 일본 내수용은 메뉴가 일본어뿐일 수 있습니다. ⑤ 5,000엔 미만이면 면세 대상이 아닙니다.
+          <br />
+          <strong>동선:</strong> Day 3 우에노 → 하드오프 우에노 두 곳 → JR 2분 아키하바라(하드오프 1호점, 기타무라). 신주쿠 기타무라 3층 정크 층은 따로 반나절이 날 때.
+          <span class="src">시세 흐름: <a href="https://photorumors.com/2026/06/03/used-compact-camera-prices-quadruple-in-japan-as-ccd-models-make-a-comeback/" target="_blank" rel="noopener noreferrer">2026-06 일본 중고 CCD 디카 가격 상승</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 남은 할 일 -->
+    <section class="section" id="sec-todo">
+      <div class="section-head">
+        <h2>10. 남은 할 일</h2>
+        <span class="section-sub">항목을 눌러 체크할 수 있습니다</span>
+      </div>
+
+      <div class="checklist" id="checklist">
+        <label class="check-item checked">
+          <input type="checkbox" checked />
+          <span><strong>[12/16 완료] 출국편 구매:</strong> 파라타 WE503 1/3 11:20, 파라타 공식 홈페이지에서 4인 926,600원(위탁수하물 포함). 출발 전 파라타 온라인 체크인으로 네 자리 붙여 앉기.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[답변 오면] 프린스 파크 타워 메일 답변 확인:</strong> 침대 가드, 아이 변기 시트·발판, 체크아웃 뒤 짐 보관, 1/6 리무진 시간.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[12/21~] 시부야 스카이(선택):</strong> 날짜 지정권은 14일 전부터 판매. 1/4 해 질 녘에 갈 거면 12/21부터 예매(아이 만 5세 이하 무료).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] 1/6 리무진 예약</strong>(리무진버스 예약 Web, 4인): <span lang="ja">第一ホテル東京</span> 15:05 → 나리타 T1. 1/3 N'EX(도쿄역까지) 온라인 구매, 1/3 저녁 몬자로 갈 경우 근도 본점 예약, 팀랩(대안으로 갈 경우) 시간 지정 예매.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[출발 전] Visit Japan Web 입국 등록</strong>(4인), 아이들 태블릿에 영상 내려받기(출국편 기내 모니터 없을 수 있음), 걷기 편한 신발·장갑·핫팩.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[1/5 화 19:05부터] 에어부산 모바일 체크인·무료 좌석 지정:</strong> 4명 붙은 자리로.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span><strong>[1/6 수 나리타] 면세 키오스크 먼저:</strong> 짐 부치기 전에 출국장 면세 키오스크에서 여권 스캔. 면세로 산 물건은 모두 지참.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 참고 -->
+    <section class="section" id="sec-ref">
+      <div class="section-head">
+        <h2>참고 · 예약 전에 비교했던 것</h2>
+      </div>
+      <details class="ref">
+        <summary>다른 숙소·항공편·카드 할인 비교 (지금은 필요 없음)</summary>
+        <ul>
+          <li><strong>다이이치 호텔 도쿄(하나투어) 예약은 프린스 파크 타워로 바꾸며 취소했습니다</strong>(12/16, 무료 취소).</li>
+          <li><strong>프린스 파크 타워는 처음엔 트립닷컴 시티 뷰 + 소파베드 1개(923,814원)로 예약했다가 트립비토즈 타워 뷰 4베드로 변경</strong>했습니다. 트립닷컴 예약은 12/16 무료 취소했습니다.</li>
+          <li><strong>숙소 후보:</strong> 다이이치 호텔 도쿄(신바시, 3박 913,322원, 110cm 침대 2개), 호텔 빌라 폰테인 그랜드 도쿄 시오도메(약 59~86만 원), MONday 아파트 프리미엄 긴자 신토미초(약 87만 원~). 네 명이 따로 누울 수 있고 도쿄타워 바로 옆인 더 프린스 파크 타워 도쿄로 정했습니다.</li>
+          <li><strong>귀국편 후보:</strong> 대한항공 19:35, 에어서울 20:00(수하물 없음), 트리니티 18:55, 파라타 왕복 15:05. 수하물 포함 가격으로 에어부산 실속항공권 19:05를 골랐습니다.</li>
+          <li><strong>출국편 비교(12/16, 4인·수하물 포함):</strong> 파라타 공식 홈페이지 926,600원, 트립닷컴 원화 1,012,600원, 트립닷컴 달러 결제 + 신한 SHFLT10 약 97만 원(해외 수수료 포함). 트립닷컴 Go 재팬 10만 원 쿠폰은 앱 전용 선착순이라 공식 홈페이지에서 샀습니다.</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer>
+      <span>최종 업데이트: 2026년 12월 16일 · 운영 시간과 요금은 바뀔 수 있으니 가기 전에 공식 사이트를 다시 확인하세요.</span>
+      <a href="./">← 요약 페이지로</a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach((box) => {
+      box.addEventListener('change', () => {
+        box.closest('.check-item').classList.toggle('checked', box.checked);
+      });
+    });
+  </script>
+</body>
+</html>
