@@ -68,6 +68,11 @@
 .gm-step .tg.chk { background: #ffadad; }
 .gm-step .tg.pram { background: #caffbf; }
 .gm-step .tg.hist { background: #e0d7ff; }
+.gm-step .tg.g { background: #fff3bf; border-color: #f59f00; }
+.gm-step .alt { margin-top: 6px; padding: 6px 8px; background: #f8f9fa; border-left: 3px solid var(--day, #ef476f); border-radius: 4px; font-size: 12px; line-height: 1.5; }
+.gm-step .alt b { display: block; font-size: 11px; color: #495057; }
+.gm-step .alt span { display: block; }
+.gm-step .alt span::before { content: "· "; }
 .gm-step .lk { margin-top: 4px; font-size: 12.5px; }
 .gm-step .lk a { margin-right: 10px; }
 .gm-step.move .bd { background: #f6fbff; padding: 6px 10px; }
